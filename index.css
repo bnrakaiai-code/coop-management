@@ -45,7 +45,7 @@ html {
 /* --- ส่วนของ Hero (แบนเนอร์ด้านบน) Slide 1 --- */
 .hero-section.slide-1 {
     background: linear-gradient(rgba(193, 53, 53, 0.6), rgba(248, 115, 115, 0.6)), 
-                url('./img/slide1.jpg');
+                url('./img/slide01.jpg');
     background-size: cover;
     background-position: center;
     color: white; 
@@ -55,7 +55,7 @@ html {
 
 /* Slide 2: ไว้อาลัย */
 .hero-section.slide-2 {
-    background: url('./img/slide2.jpg');
+    background: url('./img/slide02.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -65,7 +65,7 @@ html {
 /* Slide 3: ข่าวประชาสัมพันธ์ */
 .hero-section.slide-3 {
     background: linear-gradient(rgba(147, 30, 30, 0.4), rgba(147, 30, 30, 0.4)), 
-                url('./img/slide3.jpg');
+                url('./img/slide03.jpg');
     background-size: cover;
     background-position: center;
     padding: 200px 0;
