@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบจัดการการสหกิจศึกษา | TLA</title>
+    <title>ระบบจัดการการสหกิจศึกษา</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
@@ -219,15 +219,14 @@
                 <!-- News Item 1 -->
                 <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
                     <div class="card card-news h-100 p-3">
-                        <img src="./img/news1.jpg" style="width: 100%; height: 250px; object-fit: cover;" class="card-img-top rounded-3 mb-3" alt="BidMyAsset Thailand">
+                        <img src="./img/news01.jpg" style="width: 100%; height: 250px; object-fit: cover;" class="card-img-top rounded-3 mb-3" alt="BidMyAsset Thailand">
                         <div class="card-body p-0 d-flex flex-column">
                             <div class="d-flex text-muted mb-2 small">
-                                <span class="me-3"><i class="bi bi-calendar3 me-1"></i> 30 มิถุนายน</span>
                                 <span><i class="bi bi-folder2 me-1"></i> ข่าวสมัครงาน/ฝึกงานนิสิต</span>
                             </div>
                             <h5 class="card-title fw-bold">บริษัท BidMyAsset Thailand เปิดรับสมัครนักศึกษาฝึกงาน</h5>
                             <p class="card-text text-muted">ประชาสัมพันธ์เปิดรับสมัครนักศึกษาฝึกงาน ประจำบริษัท BidMyAsset Thailand สำหรับนิสิตที่สนใจหาประสบการณ์การทำงานจริง สามารถตรวจสอบรายละเอียดและสมัครได้ที่หน้าประกาศ</p>
-                            <a href="https://bas2.swu.ac.th/%E0%B8%99%E0%B8%B4%E0%B8%AA%E0%B8%B4%E0%B8%95/exchange_student_program/category/%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%9D%E0%B8%B6%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%AA%E0%B8%B4%E0%B8%95" 
+                            <a href="./img/news001.jpg"
                                class="text-danger text-decoration-none fw-bold mt-auto" target="_blank">
                                 Read More <i class="bi bi-arrow-right"></i>
                             </a>
@@ -237,15 +236,14 @@
                 <!-- News Item 2 -->
                 <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
                     <div class="card card-news h-100 p-3">
-                        <img src="./img/news2.jpg" style="width: 100%; height: 250px; object-fit: cover;" class="card-img-top rounded-3 mb-3" alt="Infineon">
+                        <img src="./img/news02.jpg" style="width: 100%; height: 250px; object-fit: cover;" class="card-img-top rounded-3 mb-3" alt="Infineon">
                         <div class="card-body p-0 d-flex flex-column">
                             <div class="d-flex text-muted mb-2 small">
-                                <span class="me-3"><i class="bi bi-calendar3 me-1"></i> 10 มิถุนายน</span>
                                 <span><i class="bi bi-folder2 me-1"></i> ข่าวสมัครงาน/ฝึกงานนิสิต</span>
                             </div>
                             <h5 class="card-title fw-bold">ประชาสัมพันธ์การรับสมัครนักศึกษาฝึกงาน Infineon</h5>
                             <p class="card-text text-muted">เปิดรับสมัครนิสิตเข้าร่วมโครงการฝึกงานกับบริษัท Infineon เพื่อพัฒนาทักษะวิชาชีพและเรียนรู้กระบวนการทำงานในองค์กรระดับสากล</p>
-                            <a href="https://bas2.swu.ac.th/%E0%B8%99%E0%B8%B4%E0%B8%AA%E0%B8%B4%E0%B8%95/exchange_student_program/category/%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%9D%E0%B8%B6%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%AA%E0%B8%B4%E0%B8%95" 
+                            <a href="./img/news002.jpg"
                                class="text-danger text-decoration-none fw-bold mt-auto" target="_blank">
                                 Read More <i class="bi bi-arrow-right"></i>
                             </a>
@@ -255,15 +253,14 @@
                 <!-- News Item 3 -->
                 <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
                     <div class="card card-news h-100 p-3">
-                        <img src="./img/news3.jpg" style="width: 100%; height: 250px; object-fit: cover;" class="card-img-top rounded-3 mb-3" alt="Total Wealth Solution">
+                        <img src="./img/news03.jpg" style="width: 100%; height: 250px; object-fit: cover;" class="card-img-top rounded-3 mb-3" alt="Total Wealth Solution">
                         <div class="card-body p-0 d-flex flex-column">
                             <div class="d-flex text-muted mb-2 small">
-                                <span class="me-3"><i class="bi bi-calendar3 me-1"></i> 10 มิถุนายน</span>
                                 <span><i class="bi bi-folder2 me-1"></i> ข่าวสมัครงาน/ฝึกงานนิสิต</span>
                             </div>
                             <h5 class="card-title fw-bold">รับสมัครนักศึกษาฝึกงาน และสหกิจศึกษา บริษัท โทเทิล เวลท์ โซลูชั่น (ประเทศไทย) จำกัด</h5>
                             <p class="card-text text-muted">ประชาสัมพันธ์โครงงานรับสมัครนักศึกษาฝึกงานและสหกิจศึกษา ประจำบริษัท โทเทิล เวลท์ โซลูชั่น (ประเทศไทย) จำกัด สำหรับนิสิตที่ต้องการปฏิบัติงานจริงเต็มเวลา</p>
-                            <a href="https://bas2.swu.ac.th/%E0%B8%99%E0%B8%B4%E0%B8%AA%E0%B8%B4%E0%B8%95/exchange_student_program/category/%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%9D%E0%B8%B6%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%AA%E0%B8%B4%E0%B8%95" 
+                            <a href="./img/news003.jpg"
                                class="text-danger text-decoration-none fw-bold mt-auto" target="_blank">
                                 Read More <i class="bi bi-arrow-right"></i>
                             </a>
@@ -284,7 +281,7 @@
                 <!-- activities Item 1 -->
                 <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
                     <div class="card card-activities h-100 p-3">
-                        <img src="./img/ativity1.jpg" style="width: 100%; height: 250px; object-fit: cover;" class="card-img-top rounded-3 mb-3" alt="Event">
+                        <img src="./img/ativity01.jpg" style="width: 100%; height: 250px; object-fit: cover;" class="card-img-top rounded-3 mb-3" alt="Event">
                         <div class="card-body p-0">
                             <div class="d-flex text-muted mb-2 small">
                                 <span><i class="bi bi-folder2 me-1"></i> Activity</span>
@@ -298,14 +295,13 @@
                 <!-- activities Item 2 -->
                 <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
                     <div class="card card-activities h-100 p-3">
-                        <img src="./img/ativity2.jpg" style="width: 100%; height: 250px; object-fit: cover;" class="card-img-top rounded-3 mb-3" alt="Event">
+                        <img src="./img/ativity02.jpg" style="width: 100%; height: 250px; object-fit: cover;" class="card-img-top rounded-3 mb-3" alt="Event">
                         <div class="card-body p-0">
                             <div class="d-flex text-muted mb-2 small">
-                                <span class="me-3"><i class="bi bi-calendar3 me-1"></i> 25 Sep 2026</span>
                                 <span><i class="bi bi-folder2 me-1"></i> Activity</span>
                             </div>
-                            <h5 class="card-title fw-bold">กิจกรรมเสวนาแลกเปลี่ยนประสบการณ์รุ่นพี่สหกิจศึกษา</h5>
-                            <p class="card-text text-muted">เปิดเวทีให้นักศึกษา / นิสิต ที่ผ่านการปฏิบัติงานสหกิจศึกษามาถ่ายทอดประสบการณ์การทำงานจริง แนวทางการเลือกสถานประกอบการ และการแก้ไขปัญหาเฉพาะหน้าในที่ทำงาน</p>
+                            <h5 class="card-title fw-bold">โครงการ “เสริมสร้าง Soft Skill และทักษะวิชาชีพครู</h5>
+                            <p class="card-text text-muted">หลักสูตรการศึกษาบัณฑิตสาขาวิชาภาษาไทย คณะมนุษยศาสตร์ มหาวิทยาลัยศรีนครินทรวิโรฒ จัดโครงการ “เสริมสร้าง Soft Skill และทักษะวิชาชีพครู" ทำให้นิสิตได้เรียนรู้แนวทางปฏิบัติตนให้เหมาะสมกับวิชาชีพ</p>
                             <a href="https://www.facebook.com/share/p/1G16HYdNs4/?mibextid=wwXIfr" class="text-danger text-decoration-none fw-bold" target="_blank">Read More <i class="bi bi-arrow-right"></i></a>
                         </div>
                     </div>
@@ -313,14 +309,13 @@
                 <!-- activities Item 3 -->
                 <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
                     <div class="card card-activities h-100 p-3">
-                        <img src="./img/ativity3.jpg" style="width: 100%; height: 250px; object-fit: cover;" class="card-img-top rounded-3 mb-3" alt="Event">
+                        <img src="./img/ativity03.jpg" style="width: 100%; height: 250px; object-fit: cover;" class="card-img-top rounded-3 mb-3" alt="Event">
                         <div class="card-body p-0">
                             <div class="d-flex text-muted mb-2 small">
-                                <span class="me-3"><i class="bi bi-calendar3 me-1"></i> 12 Aug 2026</span>
                                 <span><i class="bi bi-folder2 me-1"></i> Activity</span>
                             </div>
-                            <h5 class="card-title fw-bold">นิทรรศการนำเสนอผลงานและโครงงานสหกิจศึกษาดีเด่น</h5>
-                            <p class="card-text text-muted">การจัดแสดงผลงานและโครงงานสหกิจศึกษาของนักศึกษา / นิสิต ร่วมกับสถานประกอบการเครือข่ายและอาจารย์นิเทศ เพื่อเผยแพร่องค์ความรู้และนวัตกรรมจากการปฏิบัติงานจริง</p>
+                            <h5 class="card-title fw-bold">แรงบันดาลใจเริ่มต้นขึ้นที่ LCI Internship Preparation 2025</h5>
+                            <p class="card-text text-muted">หลักสูตรภาษาเพื่ออาชีพ (นานาชาติ) ได้จัดโครงการเตรียมความพร้อมก่อนฝึกงาน เพื่อมอบทั้งแรงบันดาลใจ ความมั่นใจ และแนวคิดการทำงานจริงให้นิสิตชั้นปีที่ 4 ก่อนเริ่มฝึกงาน โดยได้รับเกียรติจากสองวิทยากรคนพิเศษ</p>
                             <a href="https://www.facebook.com/share/p/1Gtwbui7uD/?mibextid=wwXIfr" class="text-danger text-decoration-none fw-bold" target="_blank">Read More <i class="bi bi-arrow-right"></i></a>
                         </div>
                     </div>

@@ -98,8 +98,9 @@ $pending_requests = $stmt_requests->fetchAll(PDO::FETCH_ASSOC);
     <div class="row">
         <nav class="col-md-3 col-lg-2 d-none d-md-block sidebar p-4 shadow">
             <div class="text-center mb-4">
-                <img src="/hu_internships/img/swulogo_en.png" width="70" class="bg-white rounded-circle p-0 mb-2">
-                <h5 class="fw-bold">Teacher Panel</h5>
+                <img src="/TLA_internships/img/teacher.png" width="70" class="bg-white rounded-circle p-0 mb-2">
+                <h5 class="fw-bold">COOP MANAGEMENT</h5>
+                <p>Teacher Panel</p>
             </div>
             <ul class="nav flex-column">
                 <li class="nav-item"><a class="nav-link active" href="index.php"><i class="bi bi-house-door me-2"></i> หน้าแรก</a></li>
