@@ -168,6 +168,23 @@ unset($_SESSION['error']);
             outline: none;
         }
 
+        /* ลิงก์ลืมรหัสผ่าน */
+        .forgot-password-wrap {
+            text-align: right;
+            margin-top: -20px;
+            margin-bottom: 20px;
+        }
+        .forgot-password-wrap a {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 13px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .forgot-password-wrap a:hover {
+            color: #9fd1fc;
+            text-decoration: underline;
+        }
+
         /* ปุ่มเข้าสู่ระบบ */
         .login-btn { 
             width: 100%;
@@ -235,7 +252,7 @@ unset($_SESSION['error']);
 
     <div class="login-box">
         <h4>เข้าสู่ระบบ</h4>
-        <p class="subtitle">ระบบจัดการการสหกิจศึกษา</p>
+        <p class="subtitle">ระบบบริหารจัดการการสหกิจศึกษา</p>
         
         <?php if($error) echo "<div class='alert alert-glass py-2 small text-center mb-4'>$error</div>"; ?>
         
@@ -244,7 +261,7 @@ unset($_SESSION['error']);
             <div class="glass-input-group">
                 <i class="bi bi-person-badge icon-left"></i>
                 <select name="role" required>
-                    <option value="student">นิสิต (รหัสนิสิต)</option>
+                    <option value="student">นักศึกษา/นิสิต (รหัสนักศึกษา/นิสิต)</option>
                     <option value="admin">เจ้าหน้าที่ (admin)</option>
                     <option value="teacher">อาจารย์ (teacher)</option>
                 </select>
@@ -254,7 +271,7 @@ unset($_SESSION['error']);
             <div class="glass-input-group">
                 <i class="bi bi-person icon-left"></i>
                 <input type="text" name="username" required autocomplete="off">
-                <label>ชื่อผู้ใช้งาน / รหัสนิสิต</label>
+                <label>ชื่อผู้ใช้งาน</label>
             </div>
             
             <div class="glass-input-group">
@@ -266,12 +283,15 @@ unset($_SESSION['error']);
                 </button>
             </div>
 
+            <div class="forgot-password-wrap">
+                <a href="students/forgot_password.php">ลืมรหัสผ่าน?</a>
+            </div>
+
             <button type="submit" class="login-btn">
                 เข้าสู่ระบบ
             </button>
 
             <div class="bottom-links">
-                ยังไม่มีบัญชี? <a href="students/register.php">สร้างบัญชีใหม่</a>
                 <a href="index.php" class="home-link">
                     <i class="bi bi-house-door me-1"></i> กลับสู่หน้าหลัก
                 </a>

@@ -30,8 +30,8 @@
                  height="70" 
                  class="d-inline-block align-top me-2 bg-white rounded-circle p-1">
             <div>
-                    <h5 class="mb-0 font-serif fw-bold" style="color: #931e1e; font-size: 24px; line-height: 0.7;">ระบบบริหารจัดการสหกิจศึกษา</h5>
-                    <small class="text-muted" style="font-size: 0.8rem; letter-spacing: 1px;">INTERNSHIP MANAGEMENT SYSTEM</small>
+                <h5 class="mb-0 font-serif fw-bold" style="color: #931e1e; font-size: 24px; line-height: 0.7;">ระบบบริหารจัดการสหกิจศึกษา</h5>
+                <small class="text-muted" style="font-size: 0.8rem; letter-spacing: 1px;">COOPERATIVE EDUCATION MANAGEMENT SYSTEM</small>
             </div>
         </a>
         
@@ -42,15 +42,9 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto align-items-center">
                 <li class="nav-item"><a class="nav-link active" href="#">หน้าแรก</a></li>
-                <li class="nav-item"><a class="nav-link" href="#showcase">รายละเอียด</a></li>
                 <li class="nav-item"><a class="nav-link" href="#news">ประชาสัมพันธ์</a></li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">อาจารย์นิเทศ / ผู้ประสานงาน</a>
-                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                        <li><a class="dropdown-menu-item nav-link text-dark px-3" href="staff_1.php" target="_self">อาจารย์นิเทศ</a></li>
-                        <li><a class="dropdown-menu-item nav-link text-dark px-3" href="staff_2.php">ผู้ประสานงาน</a></li>
-                    </ul>
-                </li>
+                <li class="nav-item"><a class="nav-link" href="form_download.php">ดาวน์โหลดแบบฟอร์ม</a></li>
+                <li class="nav-item"><a class="nav-link" href="faq.php">FAQ</a></li>
                 <li class="nav-item"><a class="nav-link" href="contact.php">ติดต่อเรา</a></li>
                 <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
                     <a class="btn btn-swu rounded-pill" href="login.php" style="padding: 8px 25px;">เข้าสู่ระบบ</a>
@@ -66,7 +60,6 @@
         <button type="button" data-bs-target="#swuCarousel" data-bs-slide-to="0" class="active"></button>
         <button type="button" data-bs-target="#swuCarousel" data-bs-slide-to="1"></button>
         <button type="button" data-bs-target="#swuCarousel" data-bs-slide-to="2"></button>
-        <button type="button" data-bs-target="#swuCarousel" data-bs-slide-to="3"></button>
     </div>
     <!-- slide 1 -->
     <div class="carousel-inner">
@@ -82,7 +75,7 @@
                                 </h1>
                                 
                                 <h2 class="h2 fw-bold text-white mb-0 animate__animated animate__fadeInUp animate__delay-1s" style="font-size: calc(1.1rem + 0.6vw);">
-                                Cooperative Education & Internship Management System
+                                Cooperative Education Management System
                                 </h2>
                                 
                             </div>
@@ -112,16 +105,6 @@
                 </div>
             </div>
         </div>
-        <!-- slide 4 -->
-        <div class="carousel-item">
-            <div class="hero-section slide-4" style="height: 550px; padding: 0; display: flex; align-items: center; justify-content: center;">
-                <div class="container text-white text-center">
-                    <h1 class="display-4 fw-bold animate__animated animate__fadeInUp slide-title-custom-4">- กิจกรรมเตรียมความพร้อม -</h1>
-                    <p class="fs-5 animate__animated animate__fadeInUp animate__delay-1s">ภาพบรรยากาศโครงการปฐมนิเทศและอบรมก่อนออกสหกิจศึกษา</p>
-                    <a href="#activities" class="btn btn-custom-3 rounded-pill px-4 animate__animated animate__fadeInUp animate__delay-2s">ดูกิจกรรมทั้งหมด</a>
-                </div>
-            </div>
-        </div>
     </div>
 
     <button class="carousel-control-prev custom-control" type="button" data-bs-target="#swuCarousel" data-bs-slide="prev">
@@ -140,7 +123,7 @@
                 <h2 class="font-serif text-swu-red fw-bold mb-3">รายละเอียดและเกณฑ์การสหกิจศึกษา</h2>
                 <div class="text-muted mb-4 line-height-lg course-info-text">
                     <p>
-                        เป็นการจัดการศึกษาเชิงบูรณาการกับการทำงาน (Work-Integrated Education) ที่มุ่งเน้นให้ <strong>นักศึกษา / นิสิต</strong> ได้เข้าปฏิบัติงานจริงในสถานประกอบการหรือหน่วยงานภายนอกอย่างต่อเนื่อง <strong>ไม่น้อยกว่า 1 ภาคการศึกษา (16 สัปดาห์ขึ้นไป)</strong> ในฐานะบุคลากรเต็มเวลาขององค์กร เพื่อประยุกต์ใช้องค์ความรู้ทางวิชาการควบคู่กับการทำโครงงานที่เป็นประโยชน์ต่อหน่วยงาน
+                        เป็นการจัดการศึกษาเชิงบูรณาการกับการทำงาน (Work-Integrated Education) ที่มุ่งเน้นให้ <strong>นักศึกษา/นิสิต</strong> ได้เข้าปฏิบัติงานจริงในสถานประกอบการหรือหน่วยงานภายนอกอย่างต่อเนื่อง <strong>ไม่น้อยกว่า 1 ภาคการศึกษา (16 สัปดาห์ขึ้นไป)</strong> ในฐานะบุคลากรเต็มเวลาขององค์กร เพื่อประยุกต์ใช้องค์ความรู้ทางวิชาการควบคู่กับการทำโครงงานที่เป็นประโยชน์ต่อหน่วยงาน
                     </p>
 
                     <h6 class="fw-bold text-dark mt-4 mb-2">วัตถุประสงค์และประโยชน์ที่ได้รับ</h6>
@@ -152,13 +135,14 @@
 
                     <h6 class="fw-bold text-dark mt-4 mb-2">คุณสมบัติของผู้สมัครสหกิจศึกษา</h6>
                     <ul class="list-unstyled mb-0">
-                        <li class="mb-2"><i class="bi bi-check2-circle text-swu-red me-2"></i> มีสถานภาพเป็น <strong>นักศึกษา / นิสิต</strong> ระดับปริญญาตรี และสอบผ่านรายวิชาตามที่หลักสูตรกำหนดไม่ต่ำกว่า <strong>90 หน่วยกิต</strong></li>
+                        <li class="mb-2"><i class="bi bi-check2-circle text-swu-red me-2"></i> มีสถานภาพเป็น <strong>นักศึกษา/นิสิต</strong> ระดับปริญญาตรี และสอบผ่านรายวิชาตามที่หลักสูตรกำหนดไม่ต่ำกว่า <strong>90 หน่วยกิต</strong></li>
                         <li class="mb-2"><i class="bi bi-check2-circle text-swu-red me-2"></i> มีระดับคะแนนเฉลี่ยสะสม (GPAX) ไม่ต่ำกว่า <strong>2.00</strong></li>
                         <li class="mb-2"><i class="bi bi-check2-circle text-swu-red me-2"></i> มีความประพฤติเรียบร้อย ไม่เคยต้องโทษทางวินัยขั้นร้ายแรง และมีสุขภาพพร้อมปฏิบัติงาน</li>
                     </ul>
                 </div>
 
-                <a class="btn btn-swu rounded-pill" href="about.php" style="padding: 8px 25px;">
+                <a class="btn btn-swu rounded-pill" href="https://hu.swu.ac.th/Portals/5/file/66/220366_2.pdf?ver=2tRHbI0xWf4133HCyAG-1Q%3D%3D"  
+                target="_blank"  style="padding: 8px 25px;">
                     อ่านรายละเอียดเพิ่มเติม <i class="bi bi-arrow-up-right ms-1"></i>
                 </a>
             </div>
@@ -181,18 +165,18 @@
             <div class="col-lg-6 offset-lg-1">
                 <h2 class="font-serif text-swu-red fw-bold mb-3">ปฏิทินกำหนดการและขั้นตอนดำเนินการ</h2>
                 <div class="text-muted mb-4 line-height-lg course-info-text">
-                    <p>นักศึกษา / นิสิต ที่ประสงค์ออกปฏิบัติงานสหกิจศึกษา ต้องดำเนินการตามขั้นตอนและกรอบระยะเวลาที่งานบริการการศึกษากำหนดอย่างเคร่งครัด ดังนี้:</p>
+                    <p>นักศึกษา/นิสิต ที่ประสงค์ออกปฏิบัติงานสหกิจศึกษา ต้องดำเนินการตามขั้นตอนและกรอบระยะเวลาที่งานบริการการศึกษากำหนดอย่างเคร่งครัด ดังนี้:</p>
 
                     <ul class="list-unstyled mb-3">
                         <li class="mb-3">
                             <i class="bi bi-1-circle-fill text-swu-red me-2"></i>
                             <strong class="text-dark">ยื่นคำร้องขอหนังสือขอความอนุเคราะห์ (ล่วงหน้าอย่างน้อย 1 เดือน):</strong><br>
-                            นักศึกษา / นิสิต กรอกแบบฟอร์มคำร้อง เสนออาจารย์ที่ปรึกษาลงนาม และยื่นเอกสารต่อเจ้าหน้าที่เพื่อออกหนังสือขอความอนุเคราะห์ถึงสถานประกอบการ
+                            นักศึกษา/นิสิต กรอกแบบฟอร์มคำร้อง เสนออาจารย์ที่ปรึกษาลงนาม และยื่นเอกสารต่อเจ้าหน้าที่เพื่อออกหนังสือขอความอนุเคราะห์ถึงสถานประกอบการ
                         </li>
                         <li class="mb-3">
                             <i class="bi bi-2-circle-fill text-swu-red me-2"></i>
                             <strong class="text-dark">ส่งหนังสือตอบรับและรับหนังสือส่งตัว (ล่วงหน้า 1–2 สัปดาห์):</strong><br>
-                            เมื่อหน่วยงานตอบรับ นักศึกษา / นิสิต นำส่งใบตอบรับให้เจ้าหน้าที่เพื่อออกหนังสือส่งตัวและแบบประเมินผลก่อนวันเริ่มปฏิบัติงาน
+                            เมื่อหน่วยงานตอบรับ นักศึกษา/นิสิต นำส่งใบตอบรับให้เจ้าหน้าที่เพื่อออกหนังสือส่งตัวและแบบประเมินผลก่อนวันเริ่มปฏิบัติงาน
                         </li>
                         <li class="mb-3">
                             <i class="bi bi-3-circle-fill text-swu-red me-2"></i>
@@ -208,10 +192,10 @@
                 </div>
 
                 <a class="btn btn-swu rounded-pill" 
-                   href="https://hu.swu.ac.th/Portals/5/file/66/220366_2.pdf?ver=2tRHbI0xWf4133HCyAG-1Q%3D%3D" 
+                   href="https://academic.swu.ac.th/Portals/62/%E0%B8%9B%E0%B8%8F%E0%B8%B4%E0%B8%97%E0%B8%B4%E0%B8%99%E0%B8%AA%E0%B8%AB%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%A8%E0%B8%B6%E0%B8%81%E0%B8%A9%E0%B8%B2/%E0%B8%9B%E0%B8%8F%E0%B8%B4%E0%B8%97%E0%B8%B4%E0%B8%99%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%81%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%AA%E0%B8%AB%E0%B8%81%E0%B8%B4%E0%B8%88%E0%B8%A8%E0%B8%B6%E0%B8%81%E0%B8%A9%E0%B8%B2%20%E0%B8%9B%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A8%E0%B8%B6%E0%B8%81%E0%B8%A9%E0%B8%B2%202569%20%E0%B8%A0%E0%B8%B2%E0%B8%84%E0%B8%95%E0%B9%89%E0%B8%99.pdf?ver=hCWTJe4LtI21yOEu9TULkA%3D%3D" 
                    target="_blank" 
                    style="padding: 8px 25px;">
-                    แนวปฏิบัติและเอกสารยื่นคำร้องฉบับเต็ม <i class="bi bi-file-earmark-pdf ms-1"></i>
+                    ปฏิทินกิจกรรมสหกิจศึกษา ปี 2569 <i class="bi bi-file-earmark-pdf ms-1"></i>
                 </a>
             </div>
         </div>
@@ -221,52 +205,68 @@
 <!-- ประชาสัมพันธ์ -->
     <section id="news" class="bg-light py-5">
         <div class="container">
-            <h2 class="fw-bold mb-4">
-                <span style="border-bottom: 2px solid #bb1c1a; padding-bottom: 2px;">ข่าวประชาสัมพันธ์</span>
-            </h2>
-            <div class="row">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="fw-bold mb-0">
+                    <span style="border-bottom: 2px solid #bb1c1a; padding-bottom: 2px;">ข่าวประชาสัมพันธ์</span>
+                </h2>
+                <a href="https://bas2.swu.ac.th/%E0%B8%99%E0%B8%B4%E0%B8%AA%E0%B8%B4%E0%B8%95/exchange_student_program/category/%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%9D%E0%B8%B6%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%AA%E0%B8%B4%E0%B8%95" 
+                   target="_blank" 
+                   class="text-danger text-decoration-none fw-bold small">
+                    ดูข่าวทั้งหมด <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+            <div class="row g-4">
                 <!-- News Item 1 -->
                 <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
                     <div class="card card-news h-100 p-3">
-                        <img src="./img/news1.jpg" style="width: 100%; height: 250px; object-fit: cover;" class="card-img-top rounded-3 mb-3" alt="Event">
-                        <div class="card-body p-0">
+                        <img src="./img/news1.jpg" style="width: 100%; height: 250px; object-fit: cover;" class="card-img-top rounded-3 mb-3" alt="BidMyAsset Thailand">
+                        <div class="card-body p-0 d-flex flex-column">
                             <div class="d-flex text-muted mb-2 small">
-                                <span class="me-3"><i class="bi bi-calendar3 me-1"></i> 15 Nov 2026</span>
-                                <span><i class="bi bi-folder2 me-1"></i> News</span>
+                                <span class="me-3"><i class="bi bi-calendar3 me-1"></i> 30 มิถุนายน</span>
+                                <span><i class="bi bi-folder2 me-1"></i> ข่าวสมัครงาน/ฝึกงานนิสิต</span>
                             </div>
-                            <h5 class="card-title fw-bold">ปฏิทินกำหนดการยื่นคำร้องขอฝึกงานและสหกิจศึกษา ประจำภาคการศึกษา</h5>
-                            <p class="card-text text-muted">แจ้งกำหนดการลงทะเบียนแจ้งความประสงค์ การยื่นขอหนังสือขอความอนุเคราะห์ และการส่งเอกสารตอบรับสำหรับนักศึกษา / นิสิต ทุกหลักสูตร ขอให้ดำเนินการตามกรอบระยะเวลาที่กำหนด</p>
-                            <a href="/img/slide4.jpg" class="text-danger text-decoration-none fw-bold" target="_blank">Read More <i class="bi bi-arrow-right"></i></a>
+                            <h5 class="card-title fw-bold">บริษัท BidMyAsset Thailand เปิดรับสมัครนักศึกษาฝึกงาน</h5>
+                            <p class="card-text text-muted">ประชาสัมพันธ์เปิดรับสมัครนักศึกษาฝึกงาน ประจำบริษัท BidMyAsset Thailand สำหรับนิสิตที่สนใจหาประสบการณ์การทำงานจริง สามารถตรวจสอบรายละเอียดและสมัครได้ที่หน้าประกาศ</p>
+                            <a href="https://bas2.swu.ac.th/%E0%B8%99%E0%B8%B4%E0%B8%AA%E0%B8%B4%E0%B8%95/exchange_student_program/category/%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%9D%E0%B8%B6%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%AA%E0%B8%B4%E0%B8%95" 
+                               class="text-danger text-decoration-none fw-bold mt-auto" target="_blank">
+                                Read More <i class="bi bi-arrow-right"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
                 <!-- News Item 2 -->
                 <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
                     <div class="card card-news h-100 p-3">
-                        <img src="./img/news2.jpg" style="width: 100%; height: 250px; object-fit: cover;" class="card-img-top rounded-3 mb-3" alt="Event">
-                        <div class="card-body p-0">
+                        <img src="./img/news2.jpg" style="width: 100%; height: 250px; object-fit: cover;" class="card-img-top rounded-3 mb-3" alt="Infineon">
+                        <div class="card-body p-0 d-flex flex-column">
                             <div class="d-flex text-muted mb-2 small">
-                                <span class="me-3"><i class="bi bi-calendar3 me-1"></i> 02 Nov 2026</span>
-                                <span><i class="bi bi-folder2 me-1"></i> News</span>
+                                <span class="me-3"><i class="bi bi-calendar3 me-1"></i> 10 มิถุนายน</span>
+                                <span><i class="bi bi-folder2 me-1"></i> ข่าวสมัครงาน/ฝึกงานนิสิต</span>
                             </div>
-                            <h5 class="card-title fw-bold">คู่มือเตรียมความพร้อมและแนวปฏิบัติก่อนออกสหกิจศึกษา</h5>
-                            <p class="card-text text-muted">รวบรวมขั้นตอนการใช้งานระบบ การเตรียมเอกสารสำคัญ ข้อควรปฏิบัติในสถานประกอบการ รวมถึงแนวทางการเขียนโครงงานและการประเมินผลหลังการนิเทศงานสำหรับนักศึกษา / นิสิต</p>
-                            <a href="https://www.facebook.com/share/p/14a3e3hLrZP/?mibextid=wwXIfr" class="text-danger text-decoration-none fw-bold" target="_blank">Read More <i class="bi bi-arrow-right"></i></a>
+                            <h5 class="card-title fw-bold">ประชาสัมพันธ์การรับสมัครนักศึกษาฝึกงาน Infineon</h5>
+                            <p class="card-text text-muted">เปิดรับสมัครนิสิตเข้าร่วมโครงการฝึกงานกับบริษัท Infineon เพื่อพัฒนาทักษะวิชาชีพและเรียนรู้กระบวนการทำงานในองค์กรระดับสากล</p>
+                            <a href="https://bas2.swu.ac.th/%E0%B8%99%E0%B8%B4%E0%B8%AA%E0%B8%B4%E0%B8%95/exchange_student_program/category/%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%9D%E0%B8%B6%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%AA%E0%B8%B4%E0%B8%95" 
+                               class="text-danger text-decoration-none fw-bold mt-auto" target="_blank">
+                                Read More <i class="bi bi-arrow-right"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
                 <!-- News Item 3 -->
                 <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
                     <div class="card card-news h-100 p-3">
-                        <img src="./img/news3.jpg" style="width: 100%; height: 250px; object-fit: cover;" class="card-img-top rounded-3 mb-3" alt="Event">
-                        <div class="card-body p-0">
+                        <img src="./img/news3.jpg" style="width: 100%; height: 250px; object-fit: cover;" class="card-img-top rounded-3 mb-3" alt="Total Wealth Solution">
+                        <div class="card-body p-0 d-flex flex-column">
                             <div class="d-flex text-muted mb-2 small">
-                                <span class="me-3"><i class="bi bi-calendar3 me-1"></i> 20 Oct 2026</span>
-                                <span><i class="bi bi-folder2 me-1"></i> News</span>
+                                <span class="me-3"><i class="bi bi-calendar3 me-1"></i> 10 มิถุนายน</span>
+                                <span><i class="bi bi-folder2 me-1"></i> ข่าวสมัครงาน/ฝึกงานนิสิต</span>
                             </div>
-                            <h5 class="card-title fw-bold">รายชื่อสถานประกอบการเครือข่ายที่เปิดรับนักศึกษา / นิสิต สหกิจศึกษา</h5>
-                            <p class="card-text text-muted">อัปเดตฐานข้อมูลหน่วยงานภาครัฐ รัฐวิสาหกิจ และบริษัทเอกชนชั้นนำที่เปิดรับสมัครตำแหน่งงานสหกิจศึกษาและฝึกงาน พร้อมรายละเอียดคุณสมบัติและสวัสดิการที่ได้รับ</p>
-                            <a href="https://www.facebook.com/share/p/1J1cmqsnJ7/?mibextid=wwXIfr" class="text-danger text-decoration-none fw-bold" target="_blank">Read More <i class="bi bi-arrow-right"></i></a>
+                            <h5 class="card-title fw-bold">รับสมัครนักศึกษาฝึกงาน และสหกิจศึกษา บริษัท โทเทิล เวลท์ โซลูชั่น (ประเทศไทย) จำกัด</h5>
+                            <p class="card-text text-muted">ประชาสัมพันธ์โครงงานรับสมัครนักศึกษาฝึกงานและสหกิจศึกษา ประจำบริษัท โทเทิล เวลท์ โซลูชั่น (ประเทศไทย) จำกัด สำหรับนิสิตที่ต้องการปฏิบัติงานจริงเต็มเวลา</p>
+                            <a href="https://bas2.swu.ac.th/%E0%B8%99%E0%B8%B4%E0%B8%AA%E0%B8%B4%E0%B8%95/exchange_student_program/category/%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%9D%E0%B8%B6%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%AA%E0%B8%B4%E0%B8%95" 
+                               class="text-danger text-decoration-none fw-bold mt-auto" target="_blank">
+                                Read More <i class="bi bi-arrow-right"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -287,12 +287,11 @@
                         <img src="./img/ativity1.jpg" style="width: 100%; height: 250px; object-fit: cover;" class="card-img-top rounded-3 mb-3" alt="Event">
                         <div class="card-body p-0">
                             <div class="d-flex text-muted mb-2 small">
-                                <span class="me-3"><i class="bi bi-calendar3 me-1"></i> 10 Oct 2026</span>
                                 <span><i class="bi bi-folder2 me-1"></i> Activity</span>
                             </div>
-                            <h5 class="card-title fw-bold">โครงการปฐมนิเทศและเตรียมความพร้อมก่อนออกสหกิจศึกษา</h5>
-                            <p class="card-text text-muted">กิจกรรมอบรมให้ความรู้แก่นักศึกษา / นิสิต เกี่ยวกับมารยาทในองค์กร การสื่อสารเชิงวิชาชีพ การจัดทำเรซูเม่ และการเตรียมตัวสัมภาษณ์งานกับสถานประกอบการ</p>
-                            <a href="https://www.facebook.com/share/p/1BAda68hpM/?mibextid=wwXIfr" class="text-danger text-decoration-none fw-bold" target="_blank">Read More <i class="bi bi-arrow-right"></i></a>
+                            <h5 class="card-title fw-bold">โครงการแลกเปลี่ยนเรียนรู้ประสบการณ์วิชาชีพและสหกิจศึกษา</h5>
+                            <p class="card-text text-muted">หลักสูตรศิลปศาสตรบัณฑิต สาขาวิชาสารสนเทศศึกษา จัดโครงการแลกเปลี่ยนเรียนรู้ประสบการณ์วิชาชีพและสหกิจศึกษา แลกเปลี่ยนประสบการณ์กิจกรรมฝึกงานและฝึกประสบการณ์วิชาชีพสหกิจศึกษา</p>
+                            <a href="http://www.facebook.com/swu.humanities/posts/pfbid07qmUqdrHP4t2ScUgvJvRm1X6j7KcEyozSWNxiAKPy2YVKkAqxV6iPMZTn9TVKSpHl" class="text-danger text-decoration-none fw-bold" target="_blank">Read More <i class="bi bi-arrow-right"></i></a>
                         </div>
                     </div>
                 </div>
@@ -345,12 +344,8 @@
     <div class="container">
         <div class="row align-items-center">
             <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                <h5 class="fw-bold">Internship Management System</h5>
+                <h5 class="fw-bold">Cooperative Education & Internship Management System</h5>
                 <p class="mb-2 small opacity-75">© 2026 ระบบบริหารจัดการสหกิจศึกษาและการฝึกประสบการณ์วิชาชีพ</p>
-                
-                <a href="./img/site_map.jpg" target="_blank" class="btn btn-sm btn-outline-light mt-2 rounded-pill px-3 transition-hover">
-                    <i class="bi bi-diagram-3 me-1"></i> ผังเว็บไซต์ (Site Map)
-                </a>
             </div>
             
             <div class="col-md-6 text-center text-md-end">

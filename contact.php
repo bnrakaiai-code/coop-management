@@ -19,8 +19,8 @@
                     height="80" 
                     class="d-inline-block align-top me-2 bg-white rounded-circle p-1">
                <div>
-                    <h5 class="mb-0 font-serif fw-bold" style="color: #931e1e; font-size: 24px; line-height: 0.7;">Information Studies | ติดต่อเรา</h5>
-                    <small class="text-muted" style="font-size: 0.8rem; letter-spacing: 1px;">SRINAKHARINWIROT UNIVERSITY</small>
+                    <h5 class="mb-0 font-serif fw-bold" style="color: #931e1e; font-size: 24px; line-height: 0.7;">ระบบบริหารจัดการสหกิจศึกษา</h5>
+                    <small class="text-muted" style="font-size: 0.8rem; letter-spacing: 1px;">COOPERATIVE EDUCATION MANAGEMENT SYSTEM</small>
                </div>
                </a>
             
@@ -30,21 +30,14 @@
         
                <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-auto align-items-center">
-                         <li class="nav-item"><a class="nav-link active" href="http://localhost/hu_internships/index.php#">หน้าแรก</a></li>
-                         <li class="nav-item"><a class="nav-link" href="http://localhost/hu_internships/index.php#showcase">หลักสูตร</a></li>
-                         <li class="nav-item"><a class="nav-link" href="http://localhost/hu_internships/index.php#news">ประชาสัมพันธ์</a></li>
-                         <li class="nav-item dropdown">
-                              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">บุคลากร</a>
-                              <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                   <li><a class="dropdown-menu-item nav-link text-dark px-3" href="http://localhost/hu_internships/staff_1.php" target="_self">คณะอาจารย์</a></li>
-                                   <li><a class="dropdown-menu-item nav-link text-dark px-3" href="http://localhost/hu_internships/staff_2.php">คณะผู้จัดทำ</a></li>
-                                   <li><a class="dropdown-menu-item nav-link text-dark px-3" href="http://localhost/hu_internships/students.php">สมุดรายชื่อนิสิต</a></li>
-                              </ul>
-                         </li>
-                         <li class="nav-item"><a class="nav-link" href="http://localhost/hu_internships/contact.php">ติดต่อเรา</a></li>
-                         <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
-                              <a class="btn btn-swu rounded-pill" href="login.php" style="padding: 8px 25px;">เข้าสู่ระบบ</a>
-                         </li>
+                     <li class="nav-item"><a class="nav-link active" href="index.php">หน้าแรก</a></li>
+                     <li class="nav-item"><a class="nav-link" href="index.php#news">ประชาสัมพันธ์</a></li>
+                     <li class="nav-item"><a class="nav-link" href="form_download.php">ดาวน์โหลดแบบฟอร์ม</a></li>
+                     <li class="nav-item"><a class="nav-link" href="faq.php">FAQ</a></li>
+                     <li class="nav-item"><a class="nav-link" active fw-bold" style="color: #931e1e;" href="contact.php">ติดต่อเรา</a></li>
+                     <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                         <a class="btn btn-swu rounded-pill" href="login.php" style="padding: 8px 25px;">เข้าสู่ระบบ</a>
+                     </li>
                     </ul>
                </div>
           </div>
@@ -53,7 +46,7 @@
      <header class="py-5 text-center text-white" style="background-color: #931e1e;">
           <div class="container">
                <h1 class="fw-bold">ติดต่อเรา</h1>
-               <p class="lead">ระบบจัดการสหกิจศึกษา</p>
+               <p class="lead">CONTACT US</p>
           </div>
      </header>
 
@@ -104,15 +97,15 @@
 
 <!-- Footer Section -->
      <footer class="py-5 text-white" style="background-color: #931e1e;">
-          <div class="container">
-               <div class="row align-items-center">
-                    <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                         <h5 class="fw-bold">Information Studies, SWU</h5>
-                         <p class="mb-0 small opacity-75">© 2026 สาขาวิชาสารสนเทศศึกษา คณะมนุษยศาสตร์ มหาวิทยาลัยศรีนครินทรวิโรฒ</p>
-                    </div>
-               </div>
-          </div>
-     </footer>
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                <h5 class="fw-bold">Cooperative Education & Internship Management System</h5>
+                <p class="mb-2 small opacity-75">© 2026 ระบบบริหารจัดการสหกิจศึกษาและการฝึกประสบการณ์วิชาชีพ</p>
+            </div>
+        </div>
+    </div>
+    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
