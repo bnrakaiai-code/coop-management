@@ -1,9 +1,6 @@
 -- ==========================================
 -- สร้างและเลือกใช้งานฐานข้อมูล
 -- ==========================================
-CREATE DATABASE IF NOT EXISTS internships;
-USE internships;
-
 CREATE TABLE status_list ( 
     status_id int primary key, 
     status_name varchar(50) not null
