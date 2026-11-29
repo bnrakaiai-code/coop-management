@@ -80,9 +80,9 @@
                                 
                             </div>
                             
-                            <div class="subtitle text-white ps-3 ps-md-4 animate__animated animate__fadeIn animate__delay-2s" style="line-height: 1.2;">
-                                <p class="mb-0 fs-5">ยกระดับการเรียนรู้เชิงบูรณาการกับการทำงานสำหรับนักศึกษา / นิสิต</p>
-                                <p class="mb-0 fs-5">Work-Integrated Education Portal</p>
+                            <div class="subtitle text-white ps-3 ps-md-4 animate__animated animate__fadeIn animate__delay-2s" style="line-height: 1.3;">
+                                <p class="mb-0 fs-4 fw-bold">ระบบต้นแบบสำหรับนำเสนอในงานประชุม TLA</p>
+                                <p class="mb-0 fs-4 fw-bold">เรื่อง "ปัญญาประดิษฐ์เพื่อการขับเคลื่อนนวัตกรรมที่ยั่งยืนในบรรณารักษศาสตร์และสารสนเทศศาสตร์"</p>
                             </div>
                             
                         </div>
