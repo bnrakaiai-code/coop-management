@@ -1,8 +1,8 @@
 <?php
-$host = "localhost";
-$dbuser = "root";
-$dbpass = "";
-$dbname = "internships";
+$host = "sql306.infinityfree.com";
+$dbuser = "if0_43561620";
+$dbpass = "CoopManagebyPPS";
+$dbname = "if0_43561620_internships";
 
 try {
     $conn = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $dbuser, $dbpass);
