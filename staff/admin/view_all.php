@@ -125,7 +125,7 @@ try {
 <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4" style="border-bottom: 3px solid #931e1e; padding: 15px 0;">
     <div class="container-fluid px-md-5">
         <div class="navbar-brand d-flex align-items-center">
-            <img src="/hu_internships/img/swulogo_en.png" 
+            <img src="/TLA_internships/img/swulogo_en.png" 
                  alt="SWU Logo" 
                  width="60" 
                  height="60" 

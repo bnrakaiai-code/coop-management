@@ -13,7 +13,7 @@
      <nav class="navbar navbar-expand-lg navbar-light navbar-swu sticky-top shadow">
           <div class="container">
                <a class="navbar-brand fw-bold d-flex align-items-center" href="index.php">
-               <img src="/hu_internships/img/swulogo_en.png" 
+               <img src="/TLA_internships/img/swulogo_en.png" 
                     alt="SWU Logo" 
                     width="80" 
                     height="80" 
