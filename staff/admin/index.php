@@ -107,6 +107,7 @@ try {
             <ul class="nav flex-column">
                 <li class="nav-item"><a class="nav-link active" href="#"><i class="bi bi-house-door me-2"></i> หน้าแรก</a></li>
                 <li class="nav-item"><a class="nav-link" href="view_all.php"><i class="bi bi-search me-2"></i> ดูคำขอทั้งหมด</a></li>
+                <li class="nav-item"><a class="nav-link" href="supervision.php"><i class="bi bi-journal-check me-2"></i> การนิเทศ</a></li>
                 <li class="nav-item mt-5"><a class="nav-link text-warning" href="../../logout.php"><i class="bi bi-box-arrow-left me-2"></i> ออกจากระบบ</a></li>
             </ul>
         </nav>
@@ -120,6 +121,7 @@ try {
                 <ul class="nav flex-column">
                     <li class="nav-item"><a class="nav-link active text-white" href="#"><i class="bi bi-house-door me-2"></i> หน้าแรก</a></li>
                     <li class="nav-item"><a class="nav-link text-white" href="view_all.php"><i class="bi bi-search me-2"></i> ดูคำขอทั้งหมด</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="supervision.php"><i class="bi bi-search me-2"></i> การนิเทศ</a></li>
                     <li class="nav-item mt-4"><a class="nav-link text-warning" href="../../logout.php"><i class="bi bi-box-arrow-left me-2"></i> ออกจากระบบ</a></li>
                 </ul>
             </div>

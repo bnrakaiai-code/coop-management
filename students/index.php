@@ -26,6 +26,35 @@ $query = "SELECT r.*, s.status_name, c.company_name
 $stmt_req = $conn->prepare($query);
 $stmt_req->execute(['id' => $student_id]);
 $last_request = $stmt_req->fetch();
+
+// 4. ดึงผลการนิเทศล่าสุดของนิสิต
+$last_supervision = null;
+try {
+    $stmt_sp = $conn->prepare("
+        SELECT sp.*, c.company_name
+        FROM supervisions sp
+        INNER JOIN internship_requests r ON sp.request_id = r.request_id
+        LEFT JOIN companies c ON r.company_id = c.company_id
+        WHERE r.student_id = :id
+        ORDER BY sp.supervision_date DESC, sp.supervision_id DESC
+        LIMIT 1
+    ");
+    $stmt_sp->execute(['id' => $student_id]);
+    $last_supervision = $stmt_sp->fetch(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    $last_supervision = null;
+}
+
+function getSupervisionLevelBadge($level) {
+    switch ($level) {
+        case 'ดีมาก': return 'bg-primary';
+        case 'ดี': return 'bg-success';
+        case 'ปานกลาง': return 'bg-warning text-dark';
+        case 'พอใช้': return 'bg-info text-dark';
+        case 'ควรปรับปรุง': return 'bg-danger';
+        default: return 'bg-secondary';
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -93,9 +122,9 @@ $last_request = $stmt_req->fetch();
             .welcome-section { 
                 text-align: center; 
             }
-            .welcome-section .d-flex { f
-            lex-direction: column; 
-            gap: 15px; 
+            .welcome-section .d-flex { 
+                flex-direction: column; 
+                gap: 15px; 
             }
             .btn-swu { 
                 width: 100%; 
@@ -107,7 +136,7 @@ $last_request = $stmt_req->fetch();
  <!-- nav bar -->
 <nav class="navbar navbar-dark bg-danger d-md-none p-3 shadow-sm" style="background: #931e1e !important;">
     <div class="container-fluid">
-        <span class="navbar-brand fw-bold">Internship <Portal></Portal></span>
+        <span class="navbar-brand fw-bold">Internship Portal</span>
         <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
             <span class="navbar-toggler-icon"></span>
         </button>
@@ -130,6 +159,7 @@ $last_request = $stmt_req->fetch();
                     </a>
                 </li>
                 <li class="nav-item"><a class="nav-link" href="view_status.php"><i class="bi bi-search me-2"></i> ติดตามสถานะ</a></li>
+                <li class="nav-item"><a class="nav-link" href="supervision.php"><i class="bi bi-journal-check me-2"></i> ผลการนิเทศ</a></li>
                 <li class="nav-item mt-5"><a class="nav-link text-warning" href="../logout.php"><i class="bi bi-box-arrow-left me-2"></i> ออกจากระบบ</a></li>
             </ul>
         </nav>
@@ -148,6 +178,7 @@ $last_request = $stmt_req->fetch();
                         </a>
                     </li>
                     <li class="nav-item"><a class="nav-link text-white" href="view_status.php"><i class="bi bi-search me-2"></i> ติดตามสถานะ</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="supervision.php"><i class="bi bi-journal-check me-2"></i> ผลการนิเทศ</a></li>
                     <li class="nav-item mt-4"><a class="nav-link text-warning" href="../logout.php"><i class="bi bi-box-arrow-left me-2"></i> ออกจากระบบ</a></li>
                 </ul>
             </div>
@@ -186,7 +217,7 @@ $last_request = $stmt_req->fetch();
                 </div>
 
                 <div class="col-12 col-lg-8">
-                    <div class="card card-custom p-4">
+                    <div class="card card-custom p-4 mb-4">
                         <h5 class="fw-bold mb-4 text-danger border-bottom pb-2"><i class="bi bi-info-circle me-2"></i> สถานะคำร้องล่าสุด</h5>
 
                         <?php if($last_request): ?>
@@ -227,6 +258,61 @@ $last_request = $stmt_req->fetch();
                                 <i class="bi bi-file-earmark-text text-muted" style="font-size: 3rem;"></i>
                                 <p class="text-muted mt-3">คุณยังไม่ได้ยื่นคำร้องขอฝึกงาน</p>
                                 <a href="internship_apply.php" class="btn btn-outline-danger rounded-pill px-4">เริ่มยื่นคำร้องทันที</a>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+
+                    <div class="card card-custom p-4">
+                        <h5 class="fw-bold mb-4 text-danger border-bottom pb-2"><i class="bi bi-journal-check me-2"></i> ผลการนิเทศ</h5>
+
+                        <?php if ($last_supervision): ?>
+                            <?php
+                                $sp_status = $last_supervision['supervision_status'] ?? '';
+                                $is_done = ($sp_status === 'completed' || $sp_status === 'ดำเนินการนิเทศแล้ว');
+                                $sp_level = $last_supervision['evaluation_level'] ?? '-';
+                            ?>
+                            <div class="p-3 border rounded-4 bg-light shadow-sm">
+                                <div class="row align-items-center g-3">
+                                    <div class="col-12 col-md-7">
+                                        <div class="mb-1">
+                                            <span class="badge rounded-pill px-3 py-1 <?= $is_done ? 'bg-success-subtle text-success border border-success-subtle' : 'bg-warning-subtle text-warning-emphasis border border-warning-subtle' ?>">
+                                                <?= htmlspecialchars($is_done ? 'ดำเนินการนิเทศแล้ว' : 'รอผลการนิเทศ', ENT_QUOTES, 'UTF-8') ?>
+                                            </span>
+                                        </div>
+                                        <h6 class="fw-bold text-dark mb-1">
+                                            <?= htmlspecialchars((string)($last_supervision['company_name'] ?? 'สถานประกอบการ'), ENT_QUOTES, 'UTF-8') ?>
+                                        </h6>
+                                        <small class="text-muted d-block">
+                                            <i class="bi bi-person-check me-1"></i> ผู้นิเทศ: <?= htmlspecialchars((string)($last_supervision['supervisor_name'] ?: '-'), ENT_QUOTES, 'UTF-8') ?>
+                                        </small>
+                                        <small class="text-muted">
+                                            <i class="bi bi-calendar-check me-1"></i> วันที่นิเทศ: <?= !empty($last_supervision['supervision_date']) ? date('d/m/Y', strtotime($last_supervision['supervision_date'])) : '-' ?>
+                                        </small>
+                                    </div>
+                                    <div class="col-12 col-md-5 text-md-end">
+                                        <div class="small text-muted">คะแนนรวมการนิเทศ</div>
+                                        <div class="fs-4 fw-bold mb-1" style="color: #931e1e;">
+                                            <?= htmlspecialchars((string)($last_supervision['total_score'] ?? 0), ENT_QUOTES, 'UTF-8') ?> <span class="fs-6 fw-normal text-dark">/ 100</span>
+                                        </div>
+                                        <div class="mb-2">
+                                            <span class="badge rounded-pill px-3 py-1 <?= getSupervisionLevelBadge($sp_level) ?>">
+                                                ระดับผล: <?= htmlspecialchars($sp_level, ENT_QUOTES, 'UTF-8') ?>
+                                            </span>
+                                        </div>
+                                        <a href="supervision.php" class="btn btn-outline-danger rounded-pill px-4 py-1 fs-6">ดูรายละเอียดเพิ่มเติม</a>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php else: ?>
+                            <div class="p-3 border rounded-4 bg-light d-flex flex-wrap justify-content-between align-items-center gap-3">
+                                <div class="d-flex align-items-center gap-3">
+                                    <i class="bi bi-clipboard-check text-muted fs-2"></i>
+                                    <div>
+                                        <div class="fw-semibold text-dark">สถานะการนิเทศ: รอผลการประเมิน</div>
+                                        <div class="small text-muted">เมื่ออาจารย์ผู้นิเทศบันทึกผลแล้ว คะแนนรวมและระดับผลจะแสดงที่นี่</div>
+                                    </div>
+                                </div>
+                                <a href="supervision.php" class="btn btn-outline-danger rounded-pill px-4 py-1 fs-6">ดูรายละเอียดเพิ่มเติม</a>
                             </div>
                         <?php endif; ?>
                     </div>

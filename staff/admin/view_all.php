@@ -10,15 +10,22 @@ if (!isset($_SESSION['user_id']) || ($_SESSION['role'] !== 'staff' && $_SESSION[
 
 $search = isset($_GET['search']) ? trim($_GET['search']) : '';
 
-$requests = []; 
+$requests = [];
+$supervised_requests = [];
 
 try {
+    // ดึงรายการ request_id ที่มีการบันทึกผลการนิเทศแล้ว
+    $stmt_sp = $conn->query("SELECT DISTINCT request_id FROM supervisions");
+    foreach ($stmt_sp->fetchAll(PDO::FETCH_COLUMN) as $rid) {
+        $supervised_requests[(int)$rid] = true;
+    }
+
     // 2. ดึงข้อมูล SQL พร้อมเงื่อนไขการค้นหา
     $sql = "SELECT r.*, s.status_name, c.company_name, st.fullname 
             FROM internship_requests r
-            JOIN status_list s ON r.status_id = s.status_id
-            JOIN companies c ON r.company_id = c.company_id
-            JOIN students st ON r.student_id = st.student_id
+            LEFT JOIN status_list s ON r.status_id = s.status_id
+            LEFT JOIN companies c ON r.company_id = c.company_id
+            LEFT JOIN students st ON r.student_id = st.student_id
             WHERE r.status_id != 1";
             
     // ค้นหาคำร้องของนิสิต 
@@ -145,7 +152,7 @@ try {
         <form method="GET" action="view_all.php">
             <div class="search-input-group">
                 <i class="bi bi-people-fill"></i>
-                <input type="text" name="search" placeholder="ค้นหาคำร้องของ นิสิต" value="<?= htmlspecialchars($search) ?>">
+                <input type="text" name="search" placeholder="ค้นหาคำร้องของ นิสิต" value="<?= htmlspecialchars($search, ENT_QUOTES, 'UTF-8') ?>">
                 <select name="type" style="margin-left: 20px; margin-right: 15px; border: 1px solid #ddd; border-radius: 8px; padding: 5px 15px;">
                     <option value="student">นิสิต</option>
                 </select>
@@ -170,45 +177,53 @@ try {
                 <thead class="table-light">
                     <tr>
                         <th width="5%">#</th>
-                        <th width="12%">รหัสนิสิต</th>
-                        <th width="18%">ชื่อ-นามสกุล</th>
-                        <th width="15%">รายละเอียดข้อมูล</th> 
-                        <th width="12%">วันที่ยื่น</th>
-                        <th width="18%">สถานะ</th>
-                        <th width="20%">จัดการ</th>
+                        <th width="11%">รหัสนิสิต</th>
+                        <th width="17%">ชื่อ-นามสกุล</th>
+                        <th width="13%">รายละเอียดข้อมูล</th> 
+                        <th width="11%">วันที่ยื่น</th>
+                        <th width="13%">สถานะ</th>
+                        <th width="11%">การนิเทศ</th>
+                        <th width="19%">จัดการ</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php if (!empty($requests)): ?>
                     <?php foreach ($requests as $req): ?>
+                    <?php $hasSupervision = isset($supervised_requests[(int)$req['request_id']]); ?>
                     <tr>
-                        <td><?php echo $req['request_id']; ?></td>
-                        <td><?php echo htmlspecialchars($req['student_id']); ?></td>
-                        <td class="text-start"><?php echo htmlspecialchars($req['fullname']); ?></td>
+                        <td><?= (int)$req['request_id'] ?></td>
+                        <td><?= htmlspecialchars((string)($req['student_id'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></td>
+                        <td class="text-start"><?= htmlspecialchars((string)($req['fullname'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></td>
                         <td>
-                            <a href="view_detail.php?id=<?= $req['request_id'] ?>" class="btn btn-outline-primary btn-sm rounded-pill px-3"> ดูรายละเอียด </a>
+                            <a href="view_detail.php?id=<?= (int)$req['request_id'] ?>" class="btn btn-outline-primary btn-sm rounded-pill px-3"> ดูรายละเอียด </a>
                         </td>
-                        <td><?php echo date('d/m/Y', strtotime($req['request_date'])); ?></td>
+                        <td><?= !empty($req['request_date']) ? date('d/m/Y', strtotime($req['request_date'])) : '-' ?></td>
                         <td>
                             <?php 
                                 $badge_class = "bg-secondary";
-                                if($req['status_id'] == 2) $badge_class = "bg-info text-dark";
-                                if($req['status_id'] == 3) $badge_class = "bg-success";
-                                if($req['status_id'] == 4) $badge_class = "bg-primary";
-                                if($req['status_id'] == 9) $badge_class = "bg-danger";
+                                if((int)$req['status_id'] == 2) $badge_class = "bg-info text-dark";
+                                if((int)$req['status_id'] == 3) $badge_class = "bg-success";
+                                if((int)$req['status_id'] == 4) $badge_class = "bg-primary";
+                                if((int)$req['status_id'] == 9) $badge_class = "bg-danger";
                             ?>
-                            <span class="badge rounded-pill <?php echo $badge_class; ?> px-3 py-2">
-                                <?php echo $req['status_name']; ?>
+                            <span class="badge rounded-pill <?= $badge_class ?> px-3 py-2">
+                                <?= htmlspecialchars((string)($req['status_name'] ?? '-'), ENT_QUOTES, 'UTF-8') ?>
                             </span>
                         </td>
                         <td>
+                            <a href="../teacher/save_supervision.php?request_id=<?= (int)$req['request_id'] ?>"
+                               class="btn btn-sm rounded-pill px-3 <?= $hasSupervision ? 'btn-success' : 'btn-outline-danger' ?>">
+                                <?= $hasSupervision ? 'นิเทศแล้ว' : 'บันทึกนิเทศ' ?>
+                            </a>
+                        </td>
+                        <td>
                             <form action="update_status.php" method="POST" class="d-flex gap-1 justify-content-center">
-                                <input type="hidden" name="request_id" value="<?php echo $req['request_id']; ?>">
+                                <input type="hidden" name="request_id" value="<?= (int)$req['request_id'] ?>">
                                 <select name="status_id" class="form-select form-select-sm" style="width: auto;" required>
                                     <option value="">-- แก้ไข --</option>
-                                    <option value="3" <?php if($req['status_id']==3) echo 'selected'; ?>>ออกหนังสือส่งตัวแล้ว</option>
-                                    <option value="4" <?php if($req['status_id']==4) echo 'selected'; ?>>เสร็จสิ้นการฝึกงาน</option>
-                                    <option value="9" <?php if($req['status_id']==9) echo 'selected'; ?>>ยกเลิก</option>
+                                    <option value="3" <?php if((int)$req['status_id']==3) echo 'selected'; ?>>ออกหนังสือส่งตัวแล้ว</option>
+                                    <option value="4" <?php if((int)$req['status_id']==4) echo 'selected'; ?>>เสร็จสิ้นการฝึกงาน</option>
+                                    <option value="9" <?php if((int)$req['status_id']==9) echo 'selected'; ?>>ยกเลิก</option>
                                 </select>
                                 <button type="submit" class="btn btn-primary btn-sm">บันทึก</button>
                             </form>
@@ -217,7 +232,7 @@ try {
                     <?php endforeach; ?>
                     <?php else: ?>
                         <tr>
-                            <td colspan="7" class="text-center py-5 text-muted">ไม่พบข้อมูลที่ค้นหา</td>
+                            <td colspan="8" class="text-center py-5 text-muted">ไม่พบข้อมูลที่ค้นหา</td>
                         </tr>
                     <?php endif; ?>
                 </tbody>
