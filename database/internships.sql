@@ -142,6 +142,8 @@ VALUES
 ('65101010649', '12009', 'network engineer', '2026-09-01', '2026-12-01', '65101010649.pdf', 1),
 ('65101010881', '12010', 'it support', '2026-05-01', '2026-08-01', '65101010881.pdf', 1);
 
+DROP TABLE IF EXISTS supervisions;
+
 CREATE TABLE supervisions (
     supervision_id INT AUTO_INCREMENT PRIMARY KEY,
     request_id INT(3) ZEROFILL NOT NULL,
