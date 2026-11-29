@@ -141,3 +141,15 @@ VALUES
 ('65101010362', '12008', 'developer', '2026-07-11', '2026-10-11', '65101010362.pdf', 1),
 ('65101010649', '12009', 'network engineer', '2026-09-01', '2026-12-01', '65101010649.pdf', 1),
 ('65101010881', '12010', 'it support', '2026-05-01', '2026-08-01', '65101010881.pdf', 1);
+
+CREATE TABLE supervisions (
+    supervision_id INT AUTO_INCREMENT PRIMARY KEY,
+    request_id INT(3) ZEROFILL NOT NULL,
+    student_id CHAR(11) NOT NULL,
+    supervision_date DATE,
+    score INT,
+    comment TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP(),
+    FOREIGN KEY (request_id) REFERENCES internship_requests(request_id) ON DELETE CASCADE,
+    FOREIGN KEY (student_id) REFERENCES students(student_id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
