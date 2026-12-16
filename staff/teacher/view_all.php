@@ -207,20 +207,42 @@ $all_requests = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                                             $status_text = isset($row['status_name']) ? $row['status_name'] : "สถานะ " . $row['status_id'];
                                         ?>
-                                        <span class="badge rounded-pill <?= $badge_class ?> px-3 py-2">
+                                        <span class="badge rounded-pill <?= $badge_class ?> fs-6 fw-normal px-3 py-2">
                                             <?= htmlspecialchars($status_text) ?>
                                         </span>
                                     </td>
                                     <td>
-                                        <?php
-                                            $isCompleted = (!empty($row['supervision_id']) && ($row['supervision_status'] ?? '') === 'completed');
-                                            $supLabel = $isCompleted ? 'ดำเนินการนิเทศแล้ว' : 'รอผลการนิเทศ';
-                                            $supBtnClass = $isCompleted ? 'btn-outline-success' : 'btn-outline-danger';
-                                        ?>
-                                        <a href="save_supervision.php?request_id=<?= (int)$row['request_id'] ?>" class="btn <?= $supBtnClass ?> btn-sm rounded-pill px-3">
-                                            <?= htmlspecialchars($supLabel) ?>
-                                        </a>
-                                    </td>
+    <?php
+        $isApproved = in_array((int)($row['status_id'] ?? 0), [3, 4], true);
+        $isCompleted = (!empty($row['supervision_id']) && ($row['supervision_status'] ?? '') === 'completed');
+
+        if (!$isApproved) {
+            $supLabel = 'รออนุมัติ';
+            $supBtnClass = 'btn-outline-secondary disabled';
+        } elseif ($isCompleted) {
+            $supLabel = 'ดำเนินการนิเทศแล้ว';
+            $supBtnClass = 'btn-outline-success';
+        } else {
+            $supLabel = 'รอผลการนิเทศ';
+            $supBtnClass = 'btn-outline-danger';
+        }
+    ?>
+    <?php if ($isApproved): ?>
+        <a href="save_supervision.php?request_id=<?= (int)$row['request_id'] ?>" class="btn <?= $supBtnClass ?> btn-sm rounded-pill px-3">
+            <?= htmlspecialchars($supLabel) ?>
+        </a>
+    <?php else: ?>
+        <button
+            type="button"
+            class="btn <?= $supBtnClass ?> btn-sm rounded-pill px-3"
+            disabled
+            aria-disabled="true"
+            title="ต้องอนุมัติคำร้องก่อนจึงจะบันทึกผลการนิเทศได้"
+        >
+            <?= htmlspecialchars($supLabel) ?>
+        </button>
+    <?php endif; ?>
+</td>
                                 </tr>
                                 <?php endforeach; ?>
                             <?php else: ?>

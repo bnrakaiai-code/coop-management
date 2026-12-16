@@ -50,7 +50,7 @@ try {
             ORDER BY sp2.supervision_date DESC, sp2.supervision_id DESC
             LIMIT 1
         )
-        WHERE r.status_id IN (2, 3, 4)
+        WHERE r.status_id IN (3, 4)
     ";
 
     $params = [];
@@ -267,9 +267,15 @@ try {
                                             <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick='showDetail(<?= $payload ?>)'>
                                                 <i class="bi bi-eye me-1"></i> ดูรายละเอียด
                                             </button>
-                                            <a href="save_supervision.php?request_id=<?= urlencode($r['request_id']) ?>" class="btn btn-sm btn-danger rounded-pill px-3">
-                                                <i class="bi bi-pencil-square me-1"></i> บันทึกผล
-                                            </a>
+                                            <?php if (in_array((int)($r['status_id'] ?? 0), [3, 4], true)): ?>
+                                                <a href="save_supervision.php?request_id=<?= urlencode($r['request_id']) ?>" class="btn btn-sm btn-danger rounded-pill px-3">
+                                                    <i class="bi bi-pencil-square me-1"></i> <?= $r['is_supervised'] ? 'แก้ไขผล' : 'บันทึกผล' ?>
+                                                </a>
+                                            <?php else: ?>
+                                                <button type="button" class="btn btn-sm btn-secondary rounded-pill px-3" disabled title="ต้องอนุมัติคำร้องก่อนจึงจะบันทึกผลได้">
+                                                    <i class="bi bi-lock-fill me-1"></i> รออนุมัติ
+                                                </button>
+                                            <?php endif; ?>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>

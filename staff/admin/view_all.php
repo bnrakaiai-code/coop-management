@@ -14,8 +14,14 @@ $requests = [];
 $supervised_requests = [];
 
 try {
-    // ดึงรายการ request_id ที่มีการบันทึกผลการนิเทศแล้ว
-    $stmt_sp = $conn->query("SELECT DISTINCT request_id FROM supervisions");
+    // ดึงรายการ request_id ที่สถานะ 3 หรือ 4 และมีการนิเทศเสร็จสมบูรณ์ (supervision_status = 'completed')
+    $stmt_sp = $conn->query("
+        SELECT DISTINCT sp.request_id
+        FROM supervisions sp
+        INNER JOIN internship_requests r ON sp.request_id = r.request_id
+        WHERE r.status_id IN (3, 4)
+          AND sp.supervision_status = 'completed'
+    ");
     foreach ($stmt_sp->fetchAll(PDO::FETCH_COLUMN) as $rid) {
         $supervised_requests[(int)$rid] = true;
     }
@@ -189,7 +195,11 @@ try {
                 <tbody>
                     <?php if (!empty($requests)): ?>
                     <?php foreach ($requests as $req): ?>
-                    <?php $hasSupervision = isset($supervised_requests[(int)$req['request_id']]); ?>
+                    <?php
+                        $hasSupervision = isset($supervised_requests[(int)$req['request_id']]);
+                        $isApprovedReq = in_array((int)($req['status_id'] ?? 0), [3, 4], true);
+                        $isSupervisedDone = ($isApprovedReq && $hasSupervision);
+                    ?>
                     <tr>
                         <td><?= (int)$req['request_id'] ?></td>
                         <td><?= htmlspecialchars((string)($req['student_id'] ?? '-'), ENT_QUOTES, 'UTF-8') ?></td>
@@ -211,10 +221,19 @@ try {
                             </span>
                         </td>
                         <td>
-                            <a href="../teacher/save_supervision.php?request_id=<?= (int)$req['request_id'] ?>"
-                               class="btn btn-sm rounded-pill px-3 <?= $hasSupervision ? 'btn-success' : 'btn-outline-danger' ?>">
-                                <?= $hasSupervision ? 'นิเทศแล้ว' : 'บันทึกนิเทศ' ?>
-                            </a>
+                            <?php if (!$isApprovedReq): ?>
+                                <span class="badge rounded-pill bg-secondary px-3 py-2">
+                                    รออนุมัติ
+                                </span>
+                            <?php elseif ($isSupervisedDone): ?>
+                                <span class="badge rounded-pill bg-success px-3 py-2">
+                                    ดำเนินการนิเทศแล้ว
+                                </span>
+                            <?php else: ?>
+                                <span class="badge rounded-pill bg-danger px-3 py-2">
+                                    รอผลการนิเทศ
+                                </span>
+                            <?php endif; ?>
                         </td>
                         <td>
                             <form action="update_status.php" method="POST" class="d-flex gap-1 justify-content-center">

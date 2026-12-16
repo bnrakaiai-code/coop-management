@@ -207,7 +207,7 @@ $latest_eval = $supervisions[0] ?? null;
                             <div class="fw-bold text-dark mb-3">
                                 <i class="bi bi-bar-chart-fill me-1" style="color: #931e1e;"></i> กราฟผลประเมินแต่ละด้าน (เต็มด้านละ 20 คะแนน)
                             </div>
-                            <div style="height: 290px;">
+                            <div style="height: 350px;">
                                 <canvas id="<?= htmlspecialchars($chartId, ENT_QUOTES, 'UTF-8') ?>"></canvas>
                             </div>
                         </div>
@@ -289,49 +289,94 @@ supervisionChartsData.forEach(item => {
     if (!ctx) return;
 
     new Chart(ctx, {
-        type: 'bar',
+        type: 'radar',
         data: {
             labels: [
-                '1. ความรู้และทักษะ',
-                '2. การปฏิบัติงาน',
-                '3. ความรับผิดชอบและวินัย',
-                '4. การสื่อสาร',
-                '5. บุคลิกภาพและการปรับตัว'
+                ['1. ความรู้และทักษะ', 'ทางวิชาการ/วิชาชีพ'],
+                ['2. การปฏิบัติงาน', 'และการแก้ปัญหา'],
+                ['3. ความรับผิดชอบ', 'และวินัยในการทำงาน'],
+                ['4. การสื่อสาร', 'และมนุษยสัมพันธ์'],
+                ['5. บุคลิกภาพ', 'และการปรับตัว']
             ],
             datasets: [{
-                label: 'คะแนนที่ได้ (เต็ม 20)',
+                label: 'คะแนนที่ได้',
                 data: item.scores,
-                backgroundColor: [
-                    '#931e1e',
-                    '#b02a2a',
-                    '#c93b3b',
-                    '#d9534f',
-                    '#e07a76'
-                ],
-                borderRadius: 8,
-                maxBarThickness: 56
+                fill: true,
+                backgroundColor: 'rgba(147, 30, 30, 0.20)',
+                borderColor: '#931e1e',
+                borderWidth: 2.5,
+                pointBackgroundColor: '#931e1e',
+                pointBorderColor: '#ffffff',
+                pointBorderWidth: 2,
+                pointRadius: 4.5,
+                pointHoverRadius: 6.5,
+                pointHoverBackgroundColor: '#931e1e',
+                pointHoverBorderColor: '#ffffff'
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            layout: {
+                padding: {
+                    top: 12,
+                    bottom: 12,
+                    left: 24,
+                    right: 24
+                }
+            },
             plugins: {
                 legend: {
                     display: false
+                },
+                tooltip: {
+                    backgroundColor: '#212529',
+                    titleFont: { family: 'Prompt', size: 12, weight: '600' },
+                    bodyFont: { family: 'Prompt', size: 12 },
+                    padding: 10,
+                    cornerRadius: 8,
+                    callbacks: {
+                        title: function(items) {
+                            if (!items.length) return '';
+                            const rawLabel = items[0].label || '';
+                            return rawLabel.replace(/,/g, ' ');
+                        },
+                        label: function(context) {
+                            const val = context.parsed.r ?? 0;
+                            return ` คะแนน: ${val} / 20 คะแนน`;
+                        }
+                    }
                 }
             },
             scales: {
-                y: {
-                    beginAtZero: true,
+                r: {
+                    min: 0,
                     max: 20,
+                    startAngle: 0,
                     ticks: {
                         stepSize: 5,
-                        font: { family: 'Prompt' }
-                    }
-                },
-                x: {
-                    ticks: {
-                        font: { family: 'Prompt', size: 12 }
+                        showLabelBackdrop: true,
+                        backdropColor: 'rgba(255, 255, 255, 0.85)',
+                        backdropPadding: { x: 4, y: 2 },
+                        color: '#6c757d',
+                        font: { family: 'Prompt', size: 11 }
+                    },
+                    pointLabels: {
+                        padding: 14,
+                        color: '#212529',
+                        font: {
+                            family: 'Prompt',
+                            size: 12,
+                            weight: '600'
+                        }
+                    },
+                    grid: {
+                        color: 'rgba(147, 30, 30, 0.12)',
+                        lineWidth: 1
+                    },
+                    angleLines: {
+                        color: 'rgba(0, 0, 0, 0.10)',
+                        lineWidth: 1
                     }
                 }
             }

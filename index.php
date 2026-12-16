@@ -17,6 +17,41 @@
             transform: translateY(-8px); 
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15); 
         }
+        .news-more-link {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding-bottom: 2px;
+            transition: color 0.25s ease;
+        }
+        .news-more-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: #bb1c1a;
+            transition: width 0.25s ease;
+        }
+        .news-more-link:hover::after {
+            width: 100%;
+        }
+        .news-more-link i {
+            transition: transform 0.25s ease;
+        }
+        .news-more-link:hover i {
+            transform: translateX(4px);
+        }
+        .btn-news-slide {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+        }
+        .btn-news-slide:hover {
+            background-color: #ffffff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+        }
     </style>
 </head>
 <body>
@@ -101,7 +136,10 @@
                 <div class="container text-white text-center">
                     <h1 class="display-4 fw-bold animate__animated animate__fadeInUp slide-title-custom-3">- ข่าวประชาสัมพันธ์ -</h1>
                     <p class="fs-5 animate__animated animate__fadeInUp animate__delay-1s">ติดตามปฏิทินกำหนดการยื่นคำร้องและประกาศสำคัญ</p>
-                    <a href="#news" class="btn btn-custom-2 rounded-pill px-4 animate__animated animate__fadeInUp animate__delay-2s">อ่านข่าวทั้งหมด</a>
+                    <a href="#news"
+                        class="btn rounded-pill px-4 py-2 fw-normal text-dark mt-2 btn-news-slide animate__animated animate__fadeInUp animate__delay-2s"
+                        style="background-color: #ffeaac; border: none;">อ่านข่าวทั้งหมด
+                    </a>
                 </div>
             </div>
         </div>
@@ -211,7 +249,7 @@
                 </h2>
                 <a href="https://bas2.swu.ac.th/%E0%B8%99%E0%B8%B4%E0%B8%AA%E0%B8%B4%E0%B8%95/exchange_student_program/category/%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%9D%E0%B8%B6%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%99%E0%B8%B4%E0%B8%AA%E0%B8%B4%E0%B8%95" 
                    target="_blank" 
-                   class="text-danger text-decoration-none fw-bold small">
+                   class="text-danger text-decoration-none fw-bold small news-more-link">
                     ดูข่าวทั้งหมด <i class="bi bi-arrow-right"></i>
                 </a>
             </div>
