@@ -10,14 +10,14 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'student') {
 
 $student_id = $_SESSION['user_id'];
 
-// ดึงคำร้องทั้งหมดของนิสิต
+// ดึงคำร้องทั้งหมดของนิสิต (รวมประวัติคำร้องที่ถูกยกเลิก status_id = 9)
 $stmt = $conn->prepare("
     SELECT r.*, s.status_name, c.company_name 
     FROM internship_requests r
     JOIN status_list s ON r.status_id = s.status_id
     JOIN companies c ON r.company_id = c.company_id
     WHERE r.student_id = :id
-    ORDER BY r.request_date DESC 
+    ORDER BY r.request_id DESC
 ");
 $stmt->execute(['id' => $student_id]);
 $requests = $stmt->fetchAll();
@@ -91,10 +91,15 @@ $requests = $stmt->fetchAll();
                                 
                                 <td>
                                     <?php 
+                                        $sid = (int)($req['status_id'] ?? 0);
                                         $badge_class = 'bg-secondary';
-                                        if(strpos($req['status_name'], 'อนุมัติ') !== false) $badge_class = 'bg-success';
-                                        if(strpos($req['status_name'], 'รอ') !== false) $badge_class = 'bg-warning text-dark';
-                                        if(strpos($req['status_name'], 'ไม่อนุมัติ') !== false || strpos($req['status_name'], 'ยกเลิก') !== false) $badge_class = 'bg-danger';
+                                        if ($sid === 9 || strpos($req['status_name'], 'ไม่อนุมัติ') !== false || strpos($req['status_name'], 'ยกเลิก') !== false) {
+                                            $badge_class = 'bg-danger';
+                                        } elseif (strpos($req['status_name'], 'รอ') !== false || $sid === 1 || $sid === 2) {
+                                            $badge_class = 'bg-warning text-dark';
+                                        } elseif (strpos($req['status_name'], 'อนุมัติ') !== false || $sid === 3 || $sid === 4) {
+                                            $badge_class = 'bg-success';
+                                        }
                                     ?>
                                     <span class="badge <?php echo $badge_class; ?> status-badge">
                                         <?php echo htmlspecialchars($req['status_name']); ?>

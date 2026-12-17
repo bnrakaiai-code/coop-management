@@ -15,19 +15,19 @@ $stmt = $conn->prepare("SELECT * FROM students WHERE student_id = :id");
 $stmt->execute(['id' => $student_id]);
 $user = $stmt->fetch();
 
-// 3. ดึงสถานะคำร้องล่าสุด 
+// 3. ดึงสถานะคำร้องล่าสุด (เรียงตาม request_id ล่าสุดเพื่อให้ได้ใบใหม่ล่าสุดเสมอ)
 $query = "SELECT r.*, s.status_name, c.company_name 
           FROM internship_requests r
           JOIN status_list s ON r.status_id = s.status_id
           JOIN companies c ON r.company_id = c.company_id
           WHERE r.student_id = :id
-          ORDER BY r.request_date DESC LIMIT 1"; 
+          ORDER BY r.request_id DESC LIMIT 1"; 
 
 $stmt_req = $conn->prepare($query);
 $stmt_req->execute(['id' => $student_id]);
 $last_request = $stmt_req->fetch();
 
-// 4. ดึงผลการนิเทศล่าสุดของนิสิต
+// 4. ดึงผลการนิเทศล่าสุดของนิสิต (เฉพาะคำร้องที่ไม่ได้ถูกยกเลิก status_id != 9)
 $last_supervision = null;
 try {
     $stmt_sp = $conn->prepare("
@@ -36,6 +36,7 @@ try {
         INNER JOIN internship_requests r ON sp.request_id = r.request_id
         LEFT JOIN companies c ON r.company_id = c.company_id
         WHERE r.student_id = :id
+          AND r.status_id != 9
         ORDER BY sp.supervision_date DESC, sp.supervision_id DESC
         LIMIT 1
     ");
@@ -236,13 +237,23 @@ function getSupervisionLevelBadge($level) {
                                     </div>
                                     <div class="col-12 col-md-5">
                                         <?php 
+                                            $st_id = (int)($last_request['status_id'] ?? 0);
+                                            $st_name = (string)($last_request['status_name'] ?? '');
+
                                             $bg_color = '#6c757d'; 
                                             $text_color = '#ffffff';
-                                            if(strpos($last_request['status_name'], 'รอ') !== false) {
-                                                $bg_color = '#ffc107'; $text_color = '#000';
-                                            } elseif(strpos($last_request['status_name'], 'อนุมัติ') !== false && strpos($last_request['status_name'], 'ไม่') === false) {
+
+                                            if ($st_id === 4 || strpos($st_name, 'เสร็จสิ้น') !== false) {
                                                 $bg_color = '#198754';
-                                            } elseif(strpos($last_request['status_name'], 'ไม่ผ่าน') !== false || strpos($last_request['status_name'], 'ยกเลิก') !== false) {
+                                                $text_color = '#ffffff';
+                                            } elseif ($st_id === 3 || strpos($st_name, 'ออกหนังสือส่งตัว') !== false) {
+                                                $bg_color = '#0dcaf0';
+                                                $text_color = '#000000';
+                                            } elseif (strpos($st_name, 'รอ') !== false) {
+                                                $bg_color = '#ffc107'; $text_color = '#000';
+                                            } elseif (strpos($st_name, 'อนุมัติ') !== false && strpos($st_name, 'ไม่') === false) {
+                                                $bg_color = '#198754';
+                                            } elseif (strpos($st_name, 'ไม่ผ่าน') !== false || strpos($st_name, 'ยกเลิก') !== false) {
                                                 $bg_color = '#dc3545';
                                             }
                                         ?>

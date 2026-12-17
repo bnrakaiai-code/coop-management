@@ -7,28 +7,37 @@ if (!isset($_SESSION['user_id']) || ($_SESSION['role'] !== 'staff' && $_SESSION[
     exit();
 }
 
-$pending_requests = []; 
+$pending_requests = [];
+$count_all = 0;
+$count_student = 0;
+$count_teacher = 0;
+$count_approved = 0;
+
+$flash_message = $_SESSION['message'] ?? '';
+$flash_type = $_SESSION['msg_type'] ?? 'info';
+unset($_SESSION['message'], $_SESSION['msg_type']);
 
 try {
-    $count_all = $conn->query("SELECT COUNT(*) FROM internship_requests")->fetchColumn();
-    $count_student = $conn->query("SELECT COUNT(*) FROM internship_requests WHERE status_id in (1,2,3,4)")->fetchColumn();
-    $count_teacher = $conn->query("SELECT COUNT(*) FROM internship_requests WHERE status_id = 1")->fetchColumn();
-    $count_approved = $conn->query("SELECT COUNT(*) FROM internship_requests WHERE status_id = 2")->fetchColumn();
+    $count_all = (int)$conn->query("SELECT COUNT(*) FROM internship_requests")->fetchColumn();
+    $count_student = (int)$conn->query("SELECT COUNT(*) FROM internship_requests WHERE status_id IN (1, 2, 3, 4)")->fetchColumn();
+    $count_teacher = (int)$conn->query("SELECT COUNT(*) FROM internship_requests WHERE status_id = 1")->fetchColumn();
+    $count_approved = (int)$conn->query("SELECT COUNT(*) FROM internship_requests WHERE status_id IN (2, 3, 4)")->fetchColumn();
 
+    // ดึงเฉพาะคำร้องที่ผ่านการตรวจสอบเบื้องต้นและรอเจ้าหน้าที่ดำเนินการต่อ (status_id = 2)
     $stmt_pending = $conn->prepare("
         SELECT r.*, s.status_name, c.company_name, st.fullname 
         FROM internship_requests r
-        JOIN status_list s ON r.status_id = s.status_id
-        JOIN companies c ON r.company_id = c.company_id
-        JOIN students st ON r.student_id = st.student_id
-        WHERE r.status_id = 4
-        ORDER BY r.request_date DESC
+        LEFT JOIN status_list s ON r.status_id = s.status_id
+        LEFT JOIN companies c ON r.company_id = c.company_id
+        LEFT JOIN students st ON r.student_id = st.student_id
+        WHERE r.status_id = 2
+        ORDER BY r.request_date DESC, r.request_id DESC
     ");
     $stmt_pending->execute();
     $pending_requests = $stmt_pending->fetchAll(PDO::FETCH_ASSOC);
 
 } catch (PDOException $e) {
-    $pending_requests = []; 
+    $pending_requests = [];
 }
 ?>
 
@@ -133,6 +142,12 @@ try {
                 <p class="text-muted mb-0 small">ตรวจสอบสถานะการสหกิจศึกษาของนิสิต</p>
             </div>
 
+            <?php if ($flash_message !== ''): ?>
+                <div class="alert alert-<?= htmlspecialchars($flash_type, ENT_QUOTES, 'UTF-8') ?> rounded-3 shadow-sm">
+                    <?= htmlspecialchars($flash_message, ENT_QUOTES, 'UTF-8') ?>
+                </div>
+            <?php endif; ?>
+
             <div class="row g-3 mb-4">
                 <div class="col-12 col-sm-6 col-xl-4">
                     <div class="card card-custom p-4 bg-white border-start border-primary border-5 h-100">
@@ -171,23 +186,30 @@ try {
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php if(count($pending_requests) > 0): ?>
-                                    <?php foreach($pending_requests as $req): ?>
+                                <?php if (count($pending_requests) > 0): ?>
+                                    <?php foreach ($pending_requests as $req): ?>
+                                    <?php $req_status_id = (int)($req['status_id'] ?? 0); ?>
                                     <tr>
-                                        <td class="ps-4 fw-bold"><?php echo $req['student_id']; ?></td>
-                                        <td><?php echo $req['fullname']; ?></td>
-                                        <td><?php echo $req['company_name']; ?></td>
-                                        <td><?php echo date('d/m/Y', strtotime($req['request_date'])); ?></td>
+                                        <td class="ps-4 fw-bold"><?php echo htmlspecialchars((string)($req['student_id'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></td>
+                                        <td><?php echo htmlspecialchars((string)($req['fullname'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></td>
+                                        <td><?php echo htmlspecialchars((string)($req['company_name'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></td>
+                                        <td><?php echo !empty($req['request_date']) ? date('d/m/Y', strtotime($req['request_date'])) : '-'; ?></td>
                                         <td class="text-center">
-                                            <form action="update_status.php" method="POST" class="d-flex gap-2 justify-content-center">
-                                                <input type="hidden" name="request_id" value="<?php echo $req['request_id']; ?>">
-                                                <select name="status_id" class="form-select form-select-sm w-auto" required>
-                                                    <option value="4" selected>รอเจ้าหน้าที่</option>
-                                                    <option value="2">อนุมัติ</option>
-                                                    <option value="3">ยกเลิก</option>
-                                                </select>
-                                                <button type="submit" class="btn btn-dark btn-sm px-3 rounded-pill">ยืนยัน</button>
-                                            </form>
+                                            <?php if ($req_status_id === 4): ?>
+                                                <span class="badge bg-success rounded-pill px-3 py-2">
+                                                    <i class="bi bi-lock-fill me-1"></i> เสร็จสิ้นการฝึกงานแล้ว (ล็อกการยกเลิก)
+                                                </span>
+                                            <?php else: ?>
+                                                <form action="update_status.php" method="POST" class="d-flex gap-2 justify-content-center">
+                                                    <input type="hidden" name="request_id" value="<?php echo (int)$req['request_id']; ?>">
+                                                    <select name="status_id" class="form-select form-select-sm w-auto" required>
+                                                        <option value="2" <?php echo $req_status_id === 2 ? 'selected' : ''; ?>>รอเจ้าหน้าที่</option>
+                                                        <option value="3" <?php echo $req_status_id === 3 ? 'selected' : ''; ?>>ออกหนังสือส่งตัวแล้ว</option>
+                                                        <option value="9">ยกเลิก</option>
+                                                    </select>
+                                                    <button type="submit" class="btn btn-dark btn-sm px-3 rounded-pill">ยืนยัน</button>
+                                                </form>
+                                            <?php endif; ?>
                                         </td>
                                     </tr>
                                     <?php endforeach; ?>

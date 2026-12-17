@@ -17,8 +17,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $new_status = 2; // อนุมัติโดยอาจารย์ -> ส่งต่อให้รอ Admin ดำเนินการ (status_id = 2)
         $msg = "อนุมัติคำร้องหมายเลข " . sprintf("%03d", $request_id) . " เรียบร้อยแล้ว (ส่งต่อให้ Admin)";
     } elseif ($action === 'reject') {
-        $new_status = 4; // ปฏิเสธคำร้อง (status_id = 4)
-        $msg = "ปฏิเสธคำร้องหมายเลข " . sprintf("%03d", $request_id) . " เรียบร้อยแล้ว";
+        $new_status = 9; // ยกเลิก/ปฏิเสธคำร้อง (status_id = 9)
+        $msg = "ยกเลิกคำร้องหมายเลข " . sprintf("%03d", $request_id) . " เรียบร้อยแล้ว";
     }
 
     try {

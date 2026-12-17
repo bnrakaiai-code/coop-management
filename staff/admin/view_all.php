@@ -10,6 +10,10 @@ if (!isset($_SESSION['user_id']) || ($_SESSION['role'] !== 'staff' && $_SESSION[
 
 $search = isset($_GET['search']) ? trim($_GET['search']) : '';
 
+$flash_message = $_SESSION['message'] ?? '';
+$flash_type = $_SESSION['msg_type'] ?? 'info';
+unset($_SESSION['message'], $_SESSION['msg_type']);
+
 $requests = [];
 $supervised_requests = [];
 
@@ -154,6 +158,12 @@ try {
 </nav>
 
 <div class="container-fluid px-md-5">
+    <?php if ($flash_message !== ''): ?>
+        <div class="alert alert-<?= htmlspecialchars($flash_type, ENT_QUOTES, 'UTF-8') ?> rounded-3 shadow-sm mb-4">
+            <?= htmlspecialchars($flash_message, ENT_QUOTES, 'UTF-8') ?>
+        </div>
+    <?php endif; ?>
+
     <div class="search-container mb-4">
         <form method="GET" action="view_all.php">
             <div class="search-input-group">
@@ -196,8 +206,10 @@ try {
                     <?php if (!empty($requests)): ?>
                     <?php foreach ($requests as $req): ?>
                     <?php
+                        $row_status_id = (int)($req['status_id'] ?? 0);
+                        $isCompletedReq = ($row_status_id === 4);
                         $hasSupervision = isset($supervised_requests[(int)$req['request_id']]);
-                        $isApprovedReq = in_array((int)($req['status_id'] ?? 0), [3, 4], true);
+                        $isApprovedReq = in_array($row_status_id, [3, 4], true);
                         $isSupervisedDone = ($isApprovedReq && $hasSupervision);
                     ?>
                     <tr>
@@ -211,10 +223,10 @@ try {
                         <td>
                             <?php 
                                 $badge_class = "bg-secondary";
-                                if((int)$req['status_id'] == 2) $badge_class = "bg-info text-dark";
-                                if((int)$req['status_id'] == 3) $badge_class = "bg-success";
-                                if((int)$req['status_id'] == 4) $badge_class = "bg-primary";
-                                if((int)$req['status_id'] == 9) $badge_class = "bg-danger";
+                                if($row_status_id == 2) $badge_class = "bg-info text-dark";
+                                if($row_status_id == 3) $badge_class = "bg-success";
+                                if($row_status_id == 4) $badge_class = "bg-primary";
+                                if($row_status_id == 9) $badge_class = "bg-danger";
                             ?>
                             <span class="badge rounded-pill <?= $badge_class ?> px-3 py-2">
                                 <?= htmlspecialchars((string)($req['status_name'] ?? '-'), ENT_QUOTES, 'UTF-8') ?>
@@ -236,16 +248,22 @@ try {
                             <?php endif; ?>
                         </td>
                         <td>
-                            <form action="update_status.php" method="POST" class="d-flex gap-1 justify-content-center">
-                                <input type="hidden" name="request_id" value="<?= (int)$req['request_id'] ?>">
-                                <select name="status_id" class="form-select form-select-sm" style="width: auto;" required>
-                                    <option value="">-- แก้ไข --</option>
-                                    <option value="3" <?php if((int)$req['status_id']==3) echo 'selected'; ?>>ออกหนังสือส่งตัวแล้ว</option>
-                                    <option value="4" <?php if((int)$req['status_id']==4) echo 'selected'; ?>>เสร็จสิ้นการฝึกงาน</option>
-                                    <option value="9" <?php if((int)$req['status_id']==9) echo 'selected'; ?>>ยกเลิก</option>
-                                </select>
-                                <button type="submit" class="btn btn-primary btn-sm">บันทึก</button>
-                            </form>
+                            <?php if ($isCompletedReq): ?>
+                                <span class="badge bg-primary rounded-pill px-3 py-2">
+                                    <i class="bi bi-lock-fill me-1"></i> เสร็จสิ้นการฝึกงานแล้ว
+                                </span>
+                            <?php else: ?>
+                                <form action="update_status.php" method="POST" class="d-flex gap-1 justify-content-center">
+                                    <input type="hidden" name="request_id" value="<?= (int)$req['request_id'] ?>">
+                                    <select name="status_id" class="form-select form-select-sm" style="width: auto;" required>
+                                        <option value="">-- แก้ไข --</option>
+                                        <option value="3" <?php if($row_status_id==3) echo 'selected'; ?>>ออกหนังสือส่งตัวแล้ว</option>
+                                        <option value="4" <?php if($row_status_id==4) echo 'selected'; ?>>เสร็จสิ้นการฝึกงาน</option>
+                                        <option value="9" <?php if($row_status_id==9) echo 'selected'; ?>>ยกเลิก</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-primary btn-sm">บันทึก</button>
+                                </form>
+                            <?php endif; ?>
                         </td>
                     </tr>
                     <?php endforeach; ?>

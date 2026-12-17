@@ -62,6 +62,7 @@ try {
         SELECT
             sp.*,
             r.student_id,
+            r.status_id,
             r.position_title,
             c.company_name,
             st.fullname AS student_name
@@ -108,7 +109,6 @@ $latest_eval = $supervisions[0] ?? null;
         <a href="index.php" class="btn btn-outline-secondary rounded-pill px-4 py-2 fs-6">
             <i class="bi bi-arrow-left me-1"></i> กลับหน้า Dashboard
         </a>
-        <span class="badge rounded-pill px-4 py-2 fs-6" style="background: #931e1e;">แบบรายงานผลการนิเทศสหกิจศึกษา</span>
     </div>
 
     <div class="info-strip p-4 mb-4">
@@ -153,29 +153,23 @@ $latest_eval = $supervisions[0] ?? null;
         <div class="card-body p-4 p-md-5">
             <?php if (!empty($supervisions)): ?>
                 <?php foreach ($supervisions as $idx => $sp): ?>
-                    <?php [$stLabel, $stClass] = getStatusBadge($sp['supervision_status'] ?? ''); ?>
                     <?php $lvl = $sp['evaluation_level'] ?? '-'; ?>
                     <?php $chartId = 'evalChart_' . $idx; ?>
                     <div class="border rounded-4 p-4 mb-4 bg-white shadow-sm">
-                        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 pb-3 mb-3 border-bottom">
-                            <div>
-                                <h5 class="fw-bold mb-1" style="color: #931e1e;">
-                                    <?= htmlspecialchars((string)($sp['company_name'] ?? 'สถานประกอบการ'), ENT_QUOTES, 'UTF-8') ?>
-                                </h5>
-                                <div class="small text-muted">
-                                    <?php if (!empty($sp['position_title'])): ?>
-                                        ตำแหน่ง: <?= htmlspecialchars((string)$sp['position_title'], ENT_QUOTES, 'UTF-8') ?> •
-                                    <?php endif; ?>
-                                    วันที่ประเมิน: <?= !empty($sp['supervision_date']) ? date('d/m/Y', strtotime($sp['supervision_date'])) : '-' ?> •
-                                    รูปแบบ: <?= htmlspecialchars(formatSupervisionType($sp['supervision_type'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
-                                </div>
-                                <div class="small text-muted mt-1">
-                                    อาจารย์ผู้นิเทศ: <span class="text-dark"><?= htmlspecialchars((string)($sp['supervisor_name'] ?: '-'), ENT_QUOTES, 'UTF-8') ?></span>
-                                </div>
+                        <div class="pb-3 mb-3 border-bottom">
+                            <h5 class="fw-bold mb-1" style="color: #931e1e;">
+                                <?= htmlspecialchars((string)($sp['company_name'] ?? 'สถานประกอบการ'), ENT_QUOTES, 'UTF-8') ?>
+                            </h5>
+                            <div class="small text-muted">
+                                <?php if (!empty($sp['position_title'])): ?>
+                                    ตำแหน่ง: <?= htmlspecialchars((string)$sp['position_title'], ENT_QUOTES, 'UTF-8') ?> •
+                                <?php endif; ?>
+                                วันที่ประเมิน: <?= !empty($sp['supervision_date']) ? date('d/m/Y', strtotime($sp['supervision_date'])) : '-' ?> •
+                                รูปแบบ: <?= htmlspecialchars(formatSupervisionType($sp['supervision_type'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
                             </div>
-                            <span class="badge rounded-pill px-3 py-2 <?= $stClass ?>">
-                                <?= htmlspecialchars($stLabel, ENT_QUOTES, 'UTF-8') ?>
-                            </span>
+                            <div class="small text-muted mt-1">
+                                อาจารย์ผู้นิเทศ: <span class="text-dark"><?= htmlspecialchars((string)($sp['supervisor_name'] ?: '-'), ENT_QUOTES, 'UTF-8') ?></span>
+                            </div>
                         </div>
 
                         <div class="eval-box p-3 mb-4">

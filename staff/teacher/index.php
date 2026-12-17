@@ -12,7 +12,7 @@ if (!isset($_SESSION['user_id']) || ($_SESSION['role'] !== 'teacher' && $_SESSIO
 $stmt = $conn->query("SELECT COUNT(*) FROM internship_requests WHERE status_id = 1");
 $pending_count = $stmt->fetchColumn();
 
-// นับจำนวนคำร้องที่ "อนุมัติเรียบร้อย" (status_id = 2,3,4) ---
+// นับจำนวนคำร้องที่ "อนุมัติเรียบร้อย" (status_id = 2, 3, 4 และไม่รวม 9 = ยกเลิก)
 $stmt_approved = $conn->query("SELECT COUNT(*) FROM internship_requests WHERE status_id IN (2, 3, 4)");
 $approved_count = $stmt_approved->fetchColumn();
 

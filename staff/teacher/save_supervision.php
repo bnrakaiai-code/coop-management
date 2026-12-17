@@ -321,9 +321,6 @@ $scaleOptions = [
         <a href="view_all.php" class="btn btn-outline-secondary rounded-pill px-4">
             <i class="bi bi-arrow-left me-1"></i> กลับหน้าคำขอทั้งหมด
         </a>
-        <span class="badge rounded-pill px-3 py-2" style="background: #931e1e;">
-            <?= $isEditMode ? 'โหมดแก้ไขผลการนิเทศสหกิจศึกษา' : 'แบบบันทึกผลการนิเทศสหกิจศึกษา' ?>
-        </span>
     </div>
 
     <?php if ($message !== ""): ?>

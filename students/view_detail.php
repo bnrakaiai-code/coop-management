@@ -11,8 +11,70 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'student') {
 $student_id = $_SESSION['user_id']; // ดึง ID ของนิสิตที่ Login อยู่
 $request_id = $_GET['id'] ?? null;
 
-if (!$request_id) {
+if (!$request_id || !ctype_digit((string)$request_id)) {
     header("Location: index.php");
+    exit();
+}
+
+$request_id = (int)$request_id;
+$alert_message = $_SESSION['detail_alert_message'] ?? '';
+$alert_type = $_SESSION['detail_alert_type'] ?? 'info';
+unset($_SESSION['detail_alert_message'], $_SESSION['detail_alert_type']);
+
+// ยกเลิกได้เฉพาะคำร้องที่ยัง "รอดำเนินการ" (status_id = 1) เท่านั้น
+$cancellable_status_ids = [1];
+
+// จัดการเมื่อนิสิตกดยกเลิกคำร้องนี้ (เปลี่ยนเป็น status_id = 9 โดยคงประวัติไว้)
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'cancel_request') {
+    try {
+        $stmt_cur = $conn->prepare("
+            SELECT request_id, status_id
+            FROM internship_requests
+            WHERE request_id = :id AND student_id = :student_id
+            LIMIT 1
+        ");
+        $stmt_cur->execute([
+            ':id'         => $request_id,
+            ':student_id' => $student_id,
+        ]);
+        $current_req = $stmt_cur->fetch(PDO::FETCH_ASSOC);
+
+        if (!$current_req) {
+            $_SESSION['detail_alert_message'] = 'ไม่พบข้อมูลคำร้องของคุณ';
+            $_SESSION['detail_alert_type'] = 'danger';
+        } elseif ((int)$current_req['status_id'] === 9) {
+            $_SESSION['detail_alert_message'] = 'คำร้องนี้ถูกยกเลิกไปแล้ว';
+            $_SESSION['detail_alert_type'] = 'secondary';
+        } elseif (!in_array((int)$current_req['status_id'], $cancellable_status_ids, true)) {
+            $_SESSION['detail_alert_message'] = 'คำร้องนี้อยู่ระหว่างดำเนินการ/ส่งหนังสือส่งตัวแล้ว หรือเสร็จสิ้นการฝึกงาน จึงไม่สามารถยกเลิกได้';
+            $_SESSION['detail_alert_type'] = 'warning';
+        } else {
+            $stmt_upd = $conn->prepare("
+                UPDATE internship_requests
+                SET status_id = 9
+                WHERE request_id = :id
+                  AND student_id = :student_id
+                  AND status_id = 1
+            ");
+            $stmt_upd->execute([
+                ':id'         => $request_id,
+                ':student_id' => $student_id,
+            ]);
+
+            if ($stmt_upd->rowCount() > 0) {
+                $_SESSION['detail_alert_message'] = 'ยกเลิกคำร้องเรียบร้อยแล้ว ระบบยังคงเก็บประวัติไว้และคุณสามารถยื่นคำร้องใหม่ได้';
+                $_SESSION['detail_alert_type'] = 'success';
+            } else {
+                $_SESSION['detail_alert_message'] = 'ไม่สามารถยกเลิกคำร้องนี้ได้ในสถานะปัจจุบัน';
+                $_SESSION['detail_alert_type'] = 'warning';
+            }
+        }
+    } catch (PDOException $e) {
+        $_SESSION['detail_alert_message'] = 'เกิดข้อผิดพลาดในการยกเลิกคำร้อง';
+        $_SESSION['detail_alert_type'] = 'danger';
+    }
+
+    header("Location: view_detail.php?id=" . $request_id);
     exit();
 }
 
@@ -21,10 +83,12 @@ try {
     $query = "
         SELECT r.*, 
                s.fullname as student_name, 
-               c.company_name, c.company_address, c.contact_person
+               c.company_name, c.company_address, c.contact_person,
+               st.status_name
         FROM internship_requests r
         LEFT JOIN students s ON r.student_id = s.student_id
         LEFT JOIN companies c ON r.company_id = c.company_id
+        LEFT JOIN status_list st ON r.status_id = st.status_id
         WHERE r.request_id = :id AND r.student_id = :student_id
     ";
     $stmt = $conn->prepare($query);
@@ -41,6 +105,20 @@ try {
 } catch (PDOException $e) {
     die("Error: " . $e->getMessage());
 }
+
+$current_status_id = (int)($req['status_id'] ?? 0);
+$can_cancel = in_array($current_status_id, $cancellable_status_ids, true);
+
+$status_badge_class = 'bg-secondary text-white';
+if ($current_status_id === 9) {
+    $status_badge_class = 'bg-danger text-white';
+} elseif (in_array($current_status_id, [1, 2], true)) {
+    $status_badge_class = 'bg-warning text-dark';
+} elseif (in_array($current_status_id, [3, 4], true)) {
+    $status_badge_class = 'bg-success text-white';
+}
+
+$status_label = (string)($req['status_name'] ?: ($current_status_id === 9 ? 'ไม่ผ่านการอนุมัติ/ยกเลิก' : 'ไม่ระบุสถานะ'));
 ?>
 
 <!DOCTYPE html>
@@ -89,10 +167,11 @@ try {
             border-bottom: 1px solid #f0f0f0; 
             padding-bottom: 5px; 
         }
-        .status-badge { 
-            padding: 0.5rem 1.5rem; 
-            border-radius: 50px; 
-            font-weight: 600; 
+        .meta-strip {
+            background-color: #fafafa;
+            border: 1px solid #ececec;
+            border-radius: 14px;
+            padding: 1rem 1.25rem;
         }
     </style>
 </head>
@@ -101,24 +180,38 @@ try {
 <div class="container py-5">
     <div class="row justify-content-center">
         <div class="col-lg-10">
-            <a href="index.php" class="btn btn-link text-decoration-none text-dark mb-3">
+            <a href="index.php" class="btn btn-link text-decoration-none text-dark mb-3 p-0">
                 <i class="bi bi-chevron-left"></i> ย้อนกลับ
             </a>
 
+            <?php if ($alert_message !== ''): ?>
+                <div class="alert alert-<?= htmlspecialchars($alert_type, ENT_QUOTES, 'UTF-8') ?> rounded-3 shadow-sm mb-4" role="alert">
+                    <i class="bi bi-info-circle-fill me-2"></i>
+                    <?= htmlspecialchars($alert_message, ENT_QUOTES, 'UTF-8') ?>
+                </div>
+            <?php endif; ?>
+
             <div class="card detail-card">
-                <div class="card-header-swu d-flex justify-content-between align-items-center">
-                    <div>
-                        <h3 class="fw-bold mb-1">ข้อมูลการยื่นขอการสหกิจศึกษา</h3>
-                        <p class="mb-0 opacity-75">เลขที่คำร้อง: <?= sprintf("%03d", $req['request_id']) ?></p>
-                    </div>
-                    <div class="text-end">
-                        <span class="badge status-badge bg-white text-dark shadow-sm">
-                            ยื่นเมื่อ: <?= date('d/m/Y', strtotime($req['request_date'])) ?>
-                        </span>
-                    </div>
+                <div class="card-header-swu">
+                    <h3 class="fw-bold mb-1">ข้อมูลการยื่นขอการสหกิจศึกษา</h3>
+                    <p class="mb-0 opacity-75">เลขที่คำร้อง: <?= sprintf("%03d", $req['request_id']) ?></p>
                 </div>
 
                 <div class="card-body p-4 p-md-5 bg-white">
+
+                    <div class="meta-strip d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="bi bi-calendar3 text-secondary"></i>
+                            <span class="text-muted normal">วันที่ยื่นคำร้อง:</span>
+                            <span class="fw-semibold text-dark"><?= date('d/m/Y', strtotime($req['request_date'])) ?></span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="text-muted normal">สถานะคำร้อง:</span>
+                            <span class="badge rounded-pill px-4 py-2 fs-6 <?= $status_badge_class ?>">
+                                <?= htmlspecialchars($status_label, ENT_QUOTES, 'UTF-8') ?>
+                            </span>
+                        </div>
+                    </div>
                     
                     <h5 class="section-title" style="margin-top: 0;">ข้อมูลนักศึกษา/นิสิต</h5>
                     <div class="row">
@@ -194,8 +287,32 @@ try {
                                 <?php endif; ?>
                             </div>
                         </div>
-                        </div>
                     </div>
+
+                    <?php if ($can_cancel || $current_status_id === 9): ?>
+                        <div class="mt-4 pt-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-3">
+                            <?php if ($can_cancel): ?>
+                                <div class="small text-muted">
+                                    <i class="bi bi-info-circle me-1"></i>
+                                    หากยกเลิกคำร้อง ระบบจะเก็บคำร้องนี้ไว้เป็นประวัติและอนุญาตให้ยื่นคำร้องใหม่ได้
+                                </div>
+                                <form method="POST" onsubmit="return confirm('ยืนยันยกเลิกคำร้องใบนี้หรือไม่? ระบบจะเก็บข้อมูลนี้ไว้เป็นประวัติและไม่ลบออก');">
+                                    <input type="hidden" name="action" value="cancel_request">
+                                    <button type="submit" class="btn btn-outline-danger rounded-pill px-4">
+                                        <i class="bi bi-x-circle me-1"></i> ยกเลิกคำร้องนี้
+                                    </button>
+                                </form>
+                            <?php else: ?>
+                                <div class="small text-danger">
+                                    <i class="bi bi-x-octagon me-1"></i>
+                                    คำร้องใบนี้ถูกยกเลิกแล้ว (เก็บไว้ในประวัติ) คุณสามารถยื่นคำร้องใหม่ได้ทันที
+                                </div>
+                                <a href="internship_apply.php" class="btn btn-danger rounded-pill px-4">
+                                    <i class="bi bi-plus-circle me-1"></i> ยื่นคำร้องใหม่
+                                </a>
+                            <?php endif; ?>
+                        </div>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
