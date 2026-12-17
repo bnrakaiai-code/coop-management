@@ -340,7 +340,7 @@
                             </div>
                             <h5 class="card-title fw-bold">โครงการ “เสริมสร้าง Soft Skill และทักษะวิชาชีพครู</h5>
                             <p class="card-text text-muted">หลักสูตรการศึกษาบัณฑิตสาขาวิชาภาษาไทย คณะมนุษยศาสตร์ มหาวิทยาลัยศรีนครินทรวิโรฒ จัดโครงการ “เสริมสร้าง Soft Skill และทักษะวิชาชีพครู" ทำให้นิสิตได้เรียนรู้แนวทางปฏิบัติตนให้เหมาะสมกับวิชาชีพ</p>
-                            <a href="https://www.facebook.com/share/p/1G16HYdNs4/?mibextid=wwXIfr" class="text-danger text-decoration-none fw-bold" target="_blank">Read More <i class="bi bi-arrow-right"></i></a>
+                            <a href="https://www.facebook.com/share/p/1EXoMYrfK6/" class="text-danger text-decoration-none fw-bold" target="_blank">Read More <i class="bi bi-arrow-right"></i></a>
                         </div>
                     </div>
                 </div>
@@ -354,7 +354,7 @@
                             </div>
                             <h5 class="card-title fw-bold">แรงบันดาลใจเริ่มต้นขึ้นที่ LCI Internship Preparation 2025</h5>
                             <p class="card-text text-muted">หลักสูตรภาษาเพื่ออาชีพ (นานาชาติ) ได้จัดโครงการเตรียมความพร้อมก่อนฝึกงาน เพื่อมอบทั้งแรงบันดาลใจ ความมั่นใจ และแนวคิดการทำงานจริงให้นิสิตชั้นปีที่ 4 ก่อนเริ่มฝึกงาน โดยได้รับเกียรติจากสองวิทยากรคนพิเศษ</p>
-                            <a href="https://www.facebook.com/share/p/1Gtwbui7uD/?mibextid=wwXIfr" class="text-danger text-decoration-none fw-bold" target="_blank">Read More <i class="bi bi-arrow-right"></i></a>
+                            <a href="https://www.facebook.com/share/p/1A3r7BE8mp/" class="text-danger text-decoration-none fw-bold" target="_blank">Read More <i class="bi bi-arrow-right"></i></a>
                         </div>
                     </div>
                 </div>
