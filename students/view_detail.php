@@ -180,8 +180,8 @@ $status_label = (string)($req['status_name'] ?: ($current_status_id === 9 ? 'ไ
 <div class="container py-5">
     <div class="row justify-content-center">
         <div class="col-lg-10">
-            <a href="index.php" class="btn btn-link text-decoration-none text-dark mb-3 p-0">
-                <i class="bi bi-chevron-left"></i> ย้อนกลับ
+            <a href="index.php" class="btn btn-outline-secondary rounded-pill px-4 mb-3">
+                <i class="bi bi-reply me-1"></i> กลับหน้า Dashboard
             </a>
 
             <?php if ($alert_message !== ''): ?>

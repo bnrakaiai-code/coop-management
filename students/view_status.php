@@ -122,8 +122,8 @@ $requests = $stmt->fetchAll();
         <?php endif; ?>
 
         <div class="mt-4 text-end">
-            <a href="index.php" class="btn btn-secondary rounded-pill px-4">
-                <i class="bi bi-arrow-left me-2"></i> กลับหน้า Dashboard
+            <a href="index.php" class="btn btn-outline-secondary rounded-pill px-4">
+                <i class="bi bi-reply me-1"></i> กลับหน้า Dashboard
             </a>
         </div>
     </div>

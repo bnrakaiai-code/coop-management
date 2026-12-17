@@ -107,7 +107,7 @@ $latest_eval = $supervisions[0] ?? null;
 <div class="container py-4 py-md-5">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
         <a href="index.php" class="btn btn-outline-secondary rounded-pill px-4 py-2 fs-6">
-            <i class="bi bi-arrow-left me-1"></i> กลับหน้า Dashboard
+            <i class="bi bi-reply me-1"></i> กลับหน้า Dashboard
         </a>
     </div>
 

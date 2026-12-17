@@ -148,10 +148,11 @@ try {
 
         <div class="ms-auto">
             <a href="index.php" 
-            class="btn fw-bold rounded-pill" 
+            class="btn fw-bold rounded-pill d-inline-flex align-items-center" 
             style="background-color: white; color: black; padding: 10px 30px; transition: 0.3s; border: 2px solid #931e1e; font-size: 16px;"
             onmouseover="this.style.backgroundColor='#931e1e'; this.style.color='white';" 
-            onmouseout="this.style.backgroundColor='white'; this.style.color='black';">กลับหน้า Dashboard
+            onmouseout="this.style.backgroundColor='white'; this.style.color='black';">
+            <i class="bi bi-reply me-2"></i>กลับหน้า Dashboard
             </a>
         </div>
     </div>

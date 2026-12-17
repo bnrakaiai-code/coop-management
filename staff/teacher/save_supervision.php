@@ -318,8 +318,8 @@ $scaleOptions = [
 <body>
 <div class="container py-4 py-md-5">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
-        <a href="view_all.php" class="btn btn-outline-secondary rounded-pill px-4">
-            <i class="bi bi-arrow-left me-1"></i> กลับหน้าคำขอทั้งหมด
+        <a href="supervision.php" class="btn btn-outline-secondary rounded-pill px-4">
+            <i class="bi bi-reply me-1"></i> ย้อนกลับ
         </a>
     </div>
 
